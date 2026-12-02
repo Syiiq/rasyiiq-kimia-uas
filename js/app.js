@@ -60,10 +60,10 @@ function mountViewer(el,name,opt){
     const img=$('[data-r=img]',el),pos=$('[data-r=pos]',el);
     const idxList=pages||Array.from({length:hi-lo+1},(_,i)=>lo+i);
     let k=Math.max(0,idxList.indexOf(cur));
-    const show=()=>{k=Math.max(0,Math.min(idxList.length-1,k));img.src=slideURL(p,idxList[k]-1);pos.textContent=`${k+1} / ${idxList.length}`+(pages?'':` (hal. ${idxList[k]})`);img.className=zoom?'zoom':''};
-    el.onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;if(a==='prev')k--;else if(a==='next')k++;else if(a==='zoom')zoom=!zoom;show()};
+    const show=()=>{k=Math.max(0,Math.min(idxList.length-1,k));img.src=slideURL(p,idxList[k]-1);pos.textContent=`${k+1} / ${idxList.length}`+(pages?'':` (hal. ${idxList[k]})`);img.className=zoom?'zoom':'';[k+1,k-1].forEach(j=>{if(j>=0&&j<idxList.length){const im=new Image();im.src=slideURL(p,idxList[j]-1)}})};
+    el.onclick=e=>{const b=e.target.closest&&e.target.closest('[data-a]');if(!b||!el.contains(b))return;const a=b.dataset.a;if(a==='prev')k--;else if(a==='next')k++;else if(a==='zoom')zoom=!zoom;else return;show()};
     $('[data-r=go]',el).onchange=e=>{k=(+e.target.value||1)-1;show()};
-    el.tabIndex=0;el.onkeydown=e=>{if(e.key==='ArrowRight'){k++;show()}else if(e.key==='ArrowLeft'){k--;show()}};
+    el.tabIndex=0;el.onkeydown=e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();k++;show()}else if(e.key==='ArrowLeft'){k--;show()}};
     show();
   }).catch(err=>{el.innerHTML='<div class="warn">Gagal memuat berkas slide ('+esc(err.message)+'). Coba muat ulang halaman.</div>'});
 }
