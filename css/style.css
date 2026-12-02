@@ -205,3 +205,8 @@ footer{text-align:center;color:var(--ink2);font-weight:700;padding:30px 10px 50p
 .v3d-ln{width:54px}.v3d-oc{display:flex;gap:6px}
 .v3d-ol{border-bottom:3px solid #495057;min-width:30px;text-align:center;line-height:1.1}.v3d-ol i{font-style:normal;color:#1c7ed6}
 @media(max-width:560px){.v3d-stage{height:300px}}
+
+.sl{margin:10px 0}.slh{font-weight:800;color:#d6336c;margin-bottom:2px}
+.dkl{margin:2px 0 0 20px;padding:0}.dkl li{margin:3px 0}
+.jl{margin:4px 0;line-height:1.6}
+.dkdt .j .jl{margin:5px 0}
