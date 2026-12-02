@@ -60,7 +60,8 @@ function route(){
     if(h.startsWith('bab-')){const t=T.find(x=>x.no===+h.slice(4));if(t)return viewTopic(t)}
     if(h==='ujian')return viewExam();
     if(h==='arsip')return viewArchive();
-    if(h.startsWith('arsip-'))return viewArchiveExam(h.slice(6));
+    if(h==='arsip-bab')return viewArchiveByTopic();
+    if(h.startsWith('arsip-')){const q=h.slice(6).split('~');return viewArchiveExam(q[0],q[1])}
     if(h==='nilai')return viewGrades();
     if(h==='sumber')return viewSources();
     viewHome();
@@ -75,7 +76,8 @@ function viewHome(){
   const card=t=>`<a class="tcard" href="#bab-${t.no}"><span class="no">${t.no}</span><div class="em" style="background:${t.color}">${ICON("t"+t.no,40)}</div><h3>${esc(t.title)}${t.uas?'<span class="badge">UAS</span>':'<span class="badge g">UTS</span>'}</h3><p>${esc(t.short)}</p><div class="chips" style="margin-top:8px"><span class="chip">${ICON('book',16)} ${t.sections.length} materi</span><span class="chip">${ICON('quiz',16)} ${t.quiz.length} kuis</span><span class="chip">${ICON('pencil',16)} ${t.latihan.length} latihan</span><span class="chip">${ICON('play',16)} video</span></div><div class="bar"><i style="width:${progressOf(t)}%"></i></div></a>`;
   app.innerHTML=`<section class="hero"><div><div class="chips"><span class="chip hot">${ICON('star',16)} KI1101 · Semester 1 2026/2027</span></div><h1>RASYIIQ <span>KIMIA</span> UAS</h1><p>Belajar Kimia Dasar 1 bareng kucing putih berbercak abu-abu — materi lengkap, kuis, latihan berjawaban, slide asli, dan video motion graphic bernarasi.</p><div class="count"><div><b>${u.d}</b><span>hari ke UAS<br>Sen, 7 Des 2026</span></div><div><b>${p.d}</b><span>hari ke UP<br>Sen, 21 Des 2026</span></div><div><b>${done}/${totalLat}</b><span>latihan<br>dikerjakan</span></div></div></div><div class="cat">${catSVG('happy','bobbing')}</div></section>
   <div class="card pink"><b>${ICON('target',18)} UAS = topik 7–12</b> (Struktur atom, Ikatan kimia, Struktur molekul, Teori ikatan, Gaya antarmolekul & cairan, Padatan). UTS = topik 1–6. UP = semua topik. Kuis 1: topik 1–3; Kuis 2: topik 7–10.</div>
-  <a class="card pink" href="#arsip" style="display:block;text-decoration:none;color:inherit"><b>${ICON('exam',18)} Arsip soal UAS 2010–2025 (baru)</b> — semua soal dijawab, dibahas, dan bisa kamu coba jawab langsung. <u>Buka arsip</u></a>
+  <a class="card pink" href="#arsip" style="display:block;text-decoration:none;color:inherit"><b>${ICON('exam',18)} Arsip soal UAS 2010–2025</b> — semua soal dijawab, dibahas, dan bisa kamu coba jawab langsung. <u>Buka arsip</u></a>
+  <a class="card" href="#arsip-bab" style="display:block;text-decoration:none;color:inherit"><b>${ICON('list',18)} Soal UAS per bab (7–12)</b> — lihat soal tiap bab dari 2010–2025 beserta nomornya. <u>Buka</u></a>
   <div class="sticky-search"><input type="search" id="q" placeholder="Cari materi, soal, rumus… (mis. VSEPR, Clausius, hibridisasi)"></div><div id="sres"></div>
   <h2 class="sec">${ICON('target',26)} Prioritas UAS · topik 7–12</h2><div class="grid">${T.filter(t=>t.uas).map(card).join('')}</div>
   <h2 class="sec">${ICON('books',26)} Topik 1–6 (UTS / UP)</h2><div class="grid">${T.filter(t=>!t.uas).map(card).join('')}</div>`;
@@ -235,11 +237,11 @@ function viewArchive(){
     const items=L.filter(e=>ft==='all'||e.soal.some(s=>(s.tp||[]).includes(+ft)));
     $('#al').innerHTML=items.map(e=>{const st=uasStat(e);const pc=st.tot?Math.round(st.done/st.tot*100):0;return `<a class="tcard" href="#arsip-${e.id}"><div class="em" style="background:var(--pink2);font-weight:900;font-size:1.3rem;display:flex;align-items:center;justify-content:center">${e.y}</div><h3>${esc(e.t)}</h3><p>${esc(e.date||'')} · ${e.soal.length} soal · ${st.tot} bagian</p><div class="chips" style="margin-top:8px"><span class="chip">${ICON('check',16)} ${st.ok} benar</span><span class="chip">${ICON('pencil',16)} ${st.done}/${st.tot} dicoba</span></div><div class="bar"><i style="width:${pc}%"></i></div></a>`}).join('')||'<div class="card">Tidak ada soal untuk topik ini.</div>'};
   const tot=L.reduce((a,e)=>a+e.soal.reduce((b,s)=>b+s.parts.length,0),0);
-  app.innerHTML=`<a class="back" href="#home">← Beranda</a><h2 class="sec">${ICON('exam',26)} Arsip Soal UAS 2010–2025</h2><div class="card pink">${L.length} paket ujian, ${tot} bagian soal. Setiap bagian punya kolom jawaban untuk dicoba, tombol <b>Cek</b>, serta <b>pembahasan lengkap</b> (Diketahui, Ditanya, Dijawab). Jawaban angka dicek otomatis dengan toleransi pembulatan; jawaban uraian dicek dengan kata kunci, lalu bandingkan dengan kunci. Jawaban dan skor disimpan di perangkat ini.<br><small>Catatan: scan lama (2010–2012, 2016) sebagian halaman tidak terbaca/lengkap; kunci resmi hanya ada untuk beberapa tahun, selebihnya jawaban disusun dan dihitung ulang.</small></div>
+  app.innerHTML=`<a class="back" href="#home">← Beranda</a><h2 class="sec">${ICON('exam',26)} Arsip Soal UAS 2010–2025</h2><div class="row" style="margin-bottom:10px"><a class="btn sm" href="#arsip">Per tahun</a><a class="btn sm alt" href="#arsip-bab">Per bab (7–12)</a></div><div class="card pink">${L.length} paket ujian, ${tot} bagian soal. Setiap bagian punya kolom jawaban untuk dicoba, tombol <b>Cek</b>, serta <b>pembahasan lengkap</b> (Diketahui, Ditanya, Dijawab). Jawaban angka dicek otomatis dengan toleransi pembulatan; jawaban uraian dicek dengan kata kunci, lalu bandingkan dengan kunci. Jawaban dan skor disimpan di perangkat ini.<br><small>Catatan: scan lama (2010–2012, 2016) sebagian halaman tidak terbaca/lengkap; kunci resmi hanya ada untuk beberapa tahun, selebihnya jawaban disusun dan dihitung ulang.</small></div>
   <div class="card"><div class="row"><label>Filter topik:&nbsp;<select id="aft"><option value="all">Semua topik</option>${[7,8,9,10,11,12].map(n=>`<option value="${n}">Topik ${n} · ${esc((T.find(t=>t.no===n)||{}).title||'')}</option>`).join('')}</select></label></div></div><div class="grid" id="al"></div>`;
   $('#aft').onchange=e=>{ft=e.target.value;draw()};draw();
 }
-function viewArchiveExam(id){
+function viewArchiveExam(id,focus){
   stopVideo();P.uas=P.uas||{};
   const e=uasList().find(x=>x.id===id);if(!e){app.innerHTML='<div class="warn">Paket ujian tidak ditemukan. <a href="#arsip">Kembali ke arsip</a></div>';return}
   const key=(s,p)=>e.id+'|'+s.n+p.k;
@@ -258,6 +260,7 @@ function viewArchiveExam(id){
   head();
   const mountOrig=d=>{const v=$('.orgv',d);if(!v||v.dataset.m)return;v.dataset.m=1;const s=e.soal.find(x=>String(x.n)===v.dataset.ov);mountViewer(v,e.pack,{start:s.pg,label:'Lembar soal asli'})};
   $$('details.usoal').forEach(d=>{d.addEventListener('toggle',()=>{if(d.open)mountOrig(d)});if(d.open)mountOrig(d)});
+  if(focus){const fi=e.soal.findIndex(x=>String(x.n)===String(focus));if(fi>=0){const ds=$$('details.usoal');ds.forEach(d=>d.open=false);ds[fi].open=true;mountOrig(ds[fi]);setTimeout(()=>ds[fi].scrollIntoView({behavior:'smooth',block:'start'}),60)}}
   $('#arst').onclick=()=>{if(!confirm('Hapus semua jawaban paket ini?'))return;Object.keys(P.uas).forEach(k=>{if(k.startsWith(e.id+'|'))delete P.uas[k]});save();viewArchiveExam(id)};
   $$('.uq').forEach(box=>{
     const s=e.soal.find(x=>String(x.n)===box.dataset.s),p=s.parts.find(x=>x.k===box.dataset.k),kind=box.dataset.kind,fb=$('.uqf',box);
@@ -279,6 +282,29 @@ function viewArchiveExam(id){
           else{mark(0);say(false,'Kata kunci belum cocok. Mungkin bahasamu berbeda, jadi buka pembahasan lalu nilai sendiri dengan tombol Benar/Salah.')}}
       }};
   });
+}
+function viewArchiveByTopic(){
+  stopVideo();P.uas=P.uas||{};
+  const L=uasList().slice().sort((a,b)=>b.y-a.y||a.id.localeCompare(b.id));
+  const clean=t=>String(t||'').replace(/^(Incorrect|Correct)\s*/,'').replace(/<[^>]+>/g,'').trim();
+  const short=(t,n)=>{t=clean(t);return t.length>n?t.slice(0,n-1)+'…':t};
+  const TOPS=[7,8,9,10,11,12];
+  const rows={};TOPS.forEach(n=>rows[n]=[]);const other=[];
+  L.forEach(e=>e.soal.forEach(s=>{const tp=(s.tp||[]);const inU=tp.filter(n=>n>=7);inU.forEach(n=>rows[n].push({e,s}));if(!inU.length)other.push({e,s})}));
+  const lab=e=>e.id.includes('-')?e.y+' (paket '+e.id.split('-')[1]+')':String(e.y);
+  const link=(e,s)=>`#arsip-${e.id}~${s.n}`;
+  const ttl=n=>(T.find(t=>t.no===n)||{}).title||'';
+  const matrix=`<table class="tbl"><tr><th>Tahun</th>${TOPS.map(n=>`<th><a href="#bab-bt${n}" data-go="bt${n}">Bab ${n}</a></th>`).join('')}</tr>`+L.map(e=>`<tr><td><b>${lab(e)}</b></td>${TOPS.map(n=>{const ss=e.soal.filter(s=>(s.tp||[]).includes(n));return `<td>${ss.map(s=>`<a href="${link(e,s)}">${s.n}</a>`).join(', ')||'<span style="color:var(--gray)">–</span>'}</td>`}).join('')}</tr>`).join('')+`<tr><th>Jumlah soal</th>${TOPS.map(n=>`<th>${rows[n].length}</th>`).join('')}</tr></table>`;
+  const sec=n=>{const r=rows[n];const pts=r.reduce((a,x)=>a+(x.s.pts||0),0);const yrs=new Set(r.map(x=>x.e.y)).size;
+    return `<details class="card" id="bt${n}" ${n===7?'open':''}><summary style="cursor:pointer;font-size:1.05rem"><b>Bab ${n} · ${esc(ttl(n))}</b> <span class="chip hot">${r.length} soal</span><span class="chip">${yrs} tahun</span><span class="chip">${pts} poin</span> <a class="chip" href="#bab-${n}">Materi bab ${n}</a></summary><table class="tbl"><tr><th>Tahun</th><th>No.</th><th>Isi soal</th><th>Poin</th><th>Bab lain</th></tr>`+
+    r.map(x=>`<tr><td>${lab(x.e)}</td><td><a href="${link(x.e,x.s)}"><b>${x.s.n}</b></a></td><td><a href="${link(x.e,x.s)}" style="color:inherit">${esc(short(x.s.ttl||(x.s.intro||''),110))}</a></td><td>${x.s.pts||''}</td><td>${(x.s.tp||[]).filter(k=>k!==n).map(k=>'Bab '+k).join(', ')}</td></tr>`).join('')+`</table></details>`};
+  const oth=other.length?`<details class="card"><summary style="cursor:pointer"><b>Di luar bab 7–12</b> (gas, termokimia, redoks, dll.) <span class="chip">${other.length} soal</span></summary><table class="tbl"><tr><th>Tahun</th><th>No.</th><th>Isi soal</th><th>Bab</th></tr>${other.map(x=>`<tr><td>${lab(x.e)}</td><td><a href="${link(x.e,x.s)}"><b>${x.s.n}</b></a></td><td>${esc(short(x.s.ttl,110))}</td><td>${(x.s.tp||[]).map(k=>'Bab '+k).join(', ')||'–'}</td></tr>`).join('')}</table></details>`:'';
+  const tot=TOPS.reduce((a,n)=>a+rows[n].length,0);
+  app.innerHTML=`<a class="back" href="#home">← Beranda</a><h2 class="sec">${ICON('exam',26)} Arsip UAS dikelompokkan per bab</h2><div class="row" style="margin-bottom:10px"><a class="btn sm alt" href="#arsip">Per tahun</a><a class="btn sm" href="#arsip-bab">Per bab (7–12)</a></div>
+  <div class="card pink">Semua soal UAS 2010–2025 dibagi menurut bab materi. Angka di tabel adalah <b>nomor soal</b>; klik angkanya untuk langsung membuka soal itu (lengkap dengan soal asli dan pembahasan). Soal yang memuat dua bab ditampilkan di kedua bab. Pembagian bab berdasarkan isi soal; sebagian soal campuran bisa diperdebatkan.</div>
+  <div class="card"><h3 style="margin-top:0">Peta soal: tahun × bab</h3>${matrix}<small>${tot} entri soal untuk bab 7–12 dari ${L.length} paket ujian.</small></div>
+  ${TOPS.map(sec).join('')}${oth}`;
+  $$('a[data-go]').forEach(a=>a.onclick=ev=>{ev.preventDefault();const d=document.getElementById(a.dataset.go);if(d){d.open=true;d.scrollIntoView({behavior:'smooth'})}});
 }
 /* ---------- grades & schedule ---------- */
 function idx(na){return na>=75?'A':na>=68?'AB':na>=60?'B':na>=53?'BC':na>=45?'C':na>=38?'D':'E'}
