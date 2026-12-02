@@ -1,0 +1,46 @@
+(window.UAS=window.UAS||[]).push({id:'2025-2',y:2025,t:'UAS 2025/2026 · Sesi 2 (siang)',date:'15 Des 2025',pack:'u2025b',n:8,
+soal:[
+{n:1,pts:19,tp:[7],ttl:'Spektrum atom mirip hidrogen, Ir³⁺',pg:2,
+intro:'Spektrum emisi spesi berelektron tunggal mirip H; semua garis = transisi ke keadaan eksitasi pertama (n₁ = 2). Garis X dan Y ditandai (λ naik ke kanan). λ garis Y = 5,36 nm. Ir bereaksi dengan unsur ini membentuk IrX₃ atau IrX₄.',
+parts:[
+{k:'A',pts:4,q:'n₂ dan n₁ untuk garis kedua (X) dan ketiga (Y).',a:'X: 4 → 2; Y: 5 → 2',kw:['4','5'],s:'<b>Diketahui:</b> n₁ = 2 (Balmer).<br><b>Dijawab:</b> dari kanan: garis 1 = 3→2, garis 2 (X) = 4→2, garis 3 (Y) = 5→2.'},
+{k:'B',pts:4,q:'Tentukan spesi ion (Z).',a:'Z = 9 → F⁸⁺',n:9,tol:.02,u:'(Z)',s:'<b>Diketahui:</b> λ = 5,36×10⁻⁹ m, R_H = 1,09678×10⁷ m⁻¹, 1/4 − 1/25 = 0,21.<br><b>Dijawab:</b> 1/λ = 1,866×10⁸ = R_H Z² (0,21) → Z² = 81,0 → <b>Z = 9</b> → <b>F⁸⁺</b>. Jadi X = fluorin (IrF₃ atau IrF₄).'},
+{k:'C',pts:3,q:'Konfigurasi elektron Ir³⁺.',a:'[Xe] 4f¹⁴ 5d⁶',kw:['5d6'],norm:1,s:'Ir (Z = 77): [Xe] 4f¹⁴ 5d⁷ 6s². Ir³⁺ melepas 6s² dan satu 5d → <b>[Xe] 4f¹⁴ 5d⁶</b>.'},
+{k:'D',pts:3,q:'Sifat kemagnetan Ir³⁺. Jelaskan.',a:'Paramagnetik (4 elektron tak berpasangan pada 5d⁶).',kw:['paramagnetik'],s:'5d⁶ ion bebas: ↑↓ ↑ ↑ ↑ ↑ → 4 elektron tak berpasangan → <b>paramagnetik</b>.'},
+{k:'E',pts:3,q:'Z_eff pada Ir³⁺ (elektron 5d, Slater).',a:'Z_eff = 7,25',n:7.25,tol:.02,s:'<b>Dijawab:</b> elektron di 5d: 5 × 0,35 = 1,75; semua elektron di dalam (Xe 54 + 4f 14 = 68) × 1,00 = 68. S = 69,75. Z_eff = 77 − 69,75 = <b>7,25</b>.'},
+{k:'F',pts:2,q:'Orbital berenergi tertinggi Ir³⁺ (lingkari satu).',a:'Salah satu orbital d (gambar ke-3).',kw:['d'],s:'Elektron terluar-berenergi tertinggi di 5d. Dari gambar: s, p, d (d_z²), dan f. Pilih gambar orbital d.'}]},
+{n:2,pts:14,tp:[8],ttl:'Metantiol CH₃SH',pg:3,
+intro:'Data: H₂→2H +218 (per atom H), C(s)→C(g) +716, S₂→2S +425 kJ/mol; energi ikatan C–H 413, S–H 347, C–S 272 kJ/mol. Reaksi pembentukan: C(s) + 2H₂ + ½S₂ → CH₃SH.',
+parts:[
+{k:'A',pts:3,q:'Struktur Lewis CH₃SH.',a:'H₃C–SH; S memiliki 2 pasangan bebas.',kw:['pasangan bebas'],s:'Elektron valensi: C 4 + S 6 + 4 H = 14. Ikatan: 3 C–H, 1 C–S, 1 S–H = 5 pasang; sisa 2 pasang = <b>2 pasangan bebas pada S</b>.'},
+{k:'B',pts:3,q:'C–O atau C–S yang lebih polar?',a:'C–O (ΔEN = 0,89 vs 0,03).',kw:['c-o','c–o'],s:'EN: C 2,55; O 3,44; S 2,58. ΔEN(C–O) = 0,89 ≫ ΔEN(C–S) = 0,03 → <b>C–O lebih polar</b>.'},
+{k:'C',pts:4,q:'ΔHf° CH₃SH(g) (kJ/mol).',a:'≈ −57,5 kJ/mol',n:-57.5,tol:.05,u:'kJ/mol',s:'<b>Diketahui:</b> atomisasi C = 716; 4 H = 4×218 = 872; S = ½×425 = 212,5 → 1800,5 kJ. Ikatan terbentuk: 3 C–H 1239 + S–H 347 + C–S 272 = 1858 kJ.<br><b>Dijawab:</b> ΔHf° = 1800,5 − 1858 = <b>−57,5 kJ/mol</b>. (Reaksi di soal menulis S₂ penuh; koefisien yang benar ½ S₂.)'},
+{k:'D',pts:4,q:'Struktur resonansi ion metansulfonat CH₃SO₃⁻.',a:'3 struktur setara: S memiliki dua ikatan S=O dan satu S–O⁻ (bergantian).',kw:['3','tiga'],s:'S pusat dengan CH₃ dan tiga O. Bentuk dengan oktet diperluas: 2 S=O + 1 S–O⁻, muatan negatif berpindah antara tiga O → <b>3 struktur resonansi setara</b>; ikatan S–O ketiganya identik (orde ≈ 1⅓).'}]},
+{n:3,pts:16,tp:[10],ttl:'Orbital molekul CN dan [Fe(CN)₆]⁴⁻',pg:4,
+intro:'[Fe(CN)₆]⁴⁻: kompleks Fe(II) dengan enam ligan CN⁻ (atom donor C). Diamagnetik, sedangkan [Fe(H₂O)₆]²⁺ paramagnetik.',
+parts:[
+{k:'A',pts:4,q:'Isi diagram orbital molekul CN.',a:'9 e⁻ valensi: σ2s² σ*2s² π2p⁴ σ2p¹',kw:['9'],s:'Elektron valensi: C 4 + N 5 = 9. Urutan (σ₂p di atas π₂p, karena pencampuran s-p): σ₂s² σ*₂s² π₂p⁴ σ₂p¹.'},
+{k:'B',pts:2,q:'Sifat kemagnetan CN.',a:'Paramagnetik (1 elektron tak berpasangan di σ2p).',kw:['paramagnetik'],s:'Ada 1 elektron tak berpasangan di σ₂p → <b>paramagnetik</b>.'},
+{k:'C',pts:3,q:'CN⁻ atau CN: ikatan mana lebih kuat?',a:'CN⁻ (OI = 3) > CN (OI = 2,5).',kw:['cn-','cn⁻','cn–'],s:'OI(CN) = (7 − 2)/2 = 2,5 (7 e⁻ pada orbital ikatan, 2 e⁻ anti-ikatan). CN⁻ menambah 1 e⁻ pada σ₂p (ikatan): (8 − 2)/2 = 3. <b>CN⁻ lebih kuat</b>.'},
+{k:'D',pts:3,q:'Struktur Lewis [Fe(CN)₆]⁴⁻.',a:'Fe²⁺ pusat dikelilingi 6 ligan ⁻:C≡N: melalui C.',kw:['oktahedral'],s:'Fe²⁺ (d⁶) menerima 6 pasang elektron dari karbon CN⁻ → geometri oktahedral; total elektron di sekitar Fe = 6 + 12 = 18 e⁻.'},
+{k:'E',pts:4,q:'Kompleks mana yang Δ lebih besar?',a:'[Fe(CN)₆]⁴⁻ (spin rendah, diamagnetik).',kw:['cn'],s:'Diamagnetik berarti 6 e⁻ d berpasangan di t₂g (spin rendah) → Δ > energi pemasangan. [Fe(H₂O)₆]²⁺ paramagnetik (spin tinggi, 4 e⁻ tak berpasangan) → Δ kecil. <b>Δ[Fe(CN)₆]⁴⁻ > Δ[Fe(H₂O)₆]²⁺</b>; CN⁻ ligan medan kuat.'}]},
+{n:4,pts:24,tp:[11],ttl:'Propana: interaksi, viskositas, diagram fasa',pg:5,
+intro:'Senyawa: propana, asetaldehid, asam format, karbon dioksida, isopropanol. Viskositas 25 °C, 1 atm (mPa·s): 0,008; 0,295; 1,784. Titik kritis propana 96,8 °C / 42,5 atm; tripel −187,7 °C / 1,7×10⁻⁹ atm; TD normal −42,1 °C; ΔHvap = 19,1 kJ/mol.',
+parts:[
+{k:'A',pts:5,q:'Interaksi dominan tiap senyawa.',a:'Propana: London; asetaldehid: dipol–dipol; asam format: ikatan H; CO₂: London; isopropanol: ikatan H.',kw:['london','ikatan hidrogen'],s:'Propana nonpolar → London. Asetaldehid (C=O polar, tanpa O–H) → dipol–dipol. Asam format (O–H) → ikatan hidrogen. CO₂ linear nonpolar → London. Isopropanol (O–H) → ikatan hidrogen.'},
+{k:'B',pts:3,q:'Urutan kelarutan dalam air: propana, asetaldehid, isopropanol.',a:'Isopropanol > asetaldehid > propana.',kw:['isopropanol'],s:'Isopropanol: donor + akseptor ikatan H dengan air. Asetaldehid: hanya akseptor (C=O). Propana: nonpolar, tak membentuk ikatan H.'},
+{k:'C',pts:3,q:'Cocokkan 0,008; 0,295; 1,784 dengan asam format, asetaldehid, propana.',a:'0,008 = propana; 0,295 = asetaldehid; 1,784 = asam format.',kw:['asam format'],s:'Viskositas naik dengan kekuatan antarmolekul: propana (London lemah; pada 25 °C, 1 atm berupa gas → sangat kecil) < asetaldehid (dipol–dipol) < asam format (ikatan H, dimer).'},
+{k:'D',pts:9,q:'(i) diagram fasa; (ii) perubahan fasa −200 → 100 °C pada 30 atm; (iii) titik didih pada 3 atm (°C).',a:'(ii) melebur lalu mendidih (padat → cair → gas). (iii) ≈ −13,4 °C',n:-13.4,tol:.03,u:'°C',s:'<b>Diketahui:</b> T₁ = −42,1 °C = 231,05 K (1 atm), ΔHvap = 19100 J/mol, P₂ = 3 atm.<br><b>Dijawab (iii):</b> 1/T₂ = 1/T₁ − (R/ΔH) ln(P₂/P₁) = 4,3281×10⁻³ − (8,314/19100)(1,0986) = 3,8499×10⁻³ → T₂ = 259,8 K = <b>−13,4 °C</b>.<br><b>(i)</b> Diagram: padat–cair–gas–superkritis; B (tripel) di kiri-bawah; A (kritis) di ujung kurva cair–gas (96,8 °C; 42,5 atm); garis padat–cair hampir tegak di −187,7 °C.<br><b>(ii)</b> Pada 30 atm (< P_c = 42,5 atm): padat → <b>melebur</b> (≈ −188 °C) → cair → <b>mendidih</b> (≈ 78 °C pada 30 atm) → gas; tidak superkritis karena P < P_c.'},
+{k:'E',pts:2,q:'LPG + air memisah jadi dua fase. Jelaskan.',a:'Propana nonpolar (London) tak bercampur dengan air polar (ikatan H): like dissolves like.',kw:['nonpolar'],s:'Interaksi air–air (ikatan H) jauh lebih kuat daripada air–propana (dipol-induksi); propana tidak dapat menggantikannya → tak larut → dua fase (propana cair, lebih ringan, di atas).'}]},
+{n:5,pts:17,tp:[12],ttl:'Logam kubus BK 12 (Au), difraksi sinar-X',pg:7,
+intro:'Logam kubus BK 12; λ = 0,15406 nm, orde 1, 2θ = 44,39°; a = 407,86 pm; ρ = 19,28 g/cm³; N_A = 6,022×10²³.',
+parts:[
+{k:'A',pts:3,q:'Jarak antar bidang d (pm).',a:'d ≈ 203,9 pm',n:203.9,tol:.01,u:'pm',s:'θ = 22,195°; d = λ/(2 sin θ) = 154,06/(2×0,3777) = <b>203,9 pm</b> (bidang (200): d = a/2 ✓).'},
+{k:'B',pts:4,q:'Tipe sel satuan.',a:'Kubus berpusat muka (fcc / ccp); BK = 12.',kw:['fcc','berpusat muka'],s:'BK 12 pada kubus → <b>fcc</b> (kubus berpusat muka).'},
+{k:'C',pts:3,q:'Jari-jari atom (pm).',a:'r ≈ 144,2 pm',n:144.2,tol:.01,u:'pm',s:'fcc: 4r = a√2 → r = 407,86 × 1,4142/4 = <b>144,2 pm</b>.'},
+{k:'D',pts:3,q:'Packing efficiency (%).',a:'74%',n:74,tol:.02,u:'%',s:'fcc: 4 atom/sel; fraksi = 4(4/3)πr³/a³ = π/(3√2) = <b>0,740 → 74%</b>.'},
+{k:'E',pts:4,q:'Massa molar dan unsur.',a:'M ≈ 197 g/mol → Au',n:197,tol:.01,u:'g/mol',s:'M = ρ N_A a³ / Z = 19,28 × 6,022×10²³ × (4,0786×10⁻⁸)³ / 4 = <b>196,9 g/mol</b> → <b>Au</b> (emas).'}]},
+{n:6,pts:10,tp:[8,12],ttl:'Energi kisi Na₃N (Born–Haber)',pg:8,
+intro:'M di tengah semua rusuk (12/4 = 3 M), X di semua pojok (8/8 = 1 X) → M₃X. IE M: 495,8; 4562; … (loncatan setelah IE₁ → M⁺). AE X: +6,8; +673; +1070 → X³⁻. ΔH_sub M = 108; ΔH_atom X = 472,7; ΔHf = −0,151 kJ/mol.',
+parts:[{k:'',pts:10,q:'Energi kisi (kJ/mol).',a:'≈ 4034 kJ/mol (U = −4034 kJ/mol)',n:4034,tol:.01,u:'kJ/mol',s:'Padatan = Na₃N (M⁺, X³⁻, X₂ = N₂).<br>ΔHf = 3[ΔH_sub + IE₁] + ΔH_atom(X) + AE₁ + AE₂ + AE₃ + U<br>−0,151 = 3(108 + 495,8) + 472,7 + 6,8 + 673 + 1070 + U = 4033,9 + U<br>U = −4034 kJ/mol → energi kisi = <b>+4034 kJ/mol</b>.'}]}
+]});

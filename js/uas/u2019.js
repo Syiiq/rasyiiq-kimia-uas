@@ -1,0 +1,46 @@
+(window.UAS=window.UAS||[]).push({id:'2019',y:2019,t:'UAS 2019/2020 · Ujian II (dengan kunci tulisan tangan)',date:'30 Nov 2019',pack:'u2019',n:8,
+soal:[
+{n:1,pts:18,tp:[8,9],ttl:'Asam fosfonat H₃PO₃',pg:2,intro:'H₃PO₃ (asam diprotik; satu H terikat langsung pada P). Empat struktur Lewis yang mungkin: (a) H–O–P(=O)(H)–O–H; (b) H–O–P(H)=O... variasi ikatan rangkap P=O/P–O; (c), (d) bentuk dengan muatan formal.',
+parts:[
+{k:'a',pts:4,q:'Gambarkan keempat struktur Lewis H₃PO₃ yang mungkin.',a:'Hanya (a) dan (d) yang dapat dinilai benar sebagai struktur yang mungkin; (b)/(c) dengan P=O di posisi lain ikut dinilai.',kw:['struktur'],s:'Rangka: P pusat berikatan dengan H, O–H, O–H, dan O terminal. Struktur dengan P=O (muatan formal 0, oktet diperluas) dan struktur dengan P⁺–O⁻ (oktet, muatan formal +1/−1) adalah bentuk-bentuk resonansi yang diperbolehkan.'},
+{k:'b',pts:3,q:'Struktur mana yang paling menggambarkan H₃PO₃ yang sebenarnya? Jelaskan.',a:'Struktur dengan P=O: semua atom bermuatan formal nol.',kw:['muatan formal'],s:'Struktur dengan satu ikatan rangkap P=O memberi muatan formal 0 pada semua atom (P: 5 − 5 = 0, O: 6 − 6 = 0) → paling stabil. P dapat memperluas oktet (periode 3).'},
+{k:'c',pts:2,q:'Jumlah ikatan σ dan π (struktur b).',a:'σ = 6; π = 1',n:6,tol:.01,u:'ikatan σ',s:'σ: P–H (1), P=O (1σ), 2 P–O (2), 2 O–H (2) = 6. π: dari P=O = 1.'},
+{k:'d',pts:2,q:'Hibridisasi P.',a:'sp³',kw:['sp3','sp³'],s:'P: 4 domain ikatan (3 σ-ikatan + P=O dihitung 1 domain... P–H, 2 P–O, P=O) = 4 domain → sp³.'},
+{k:'e',pts:2,q:'Geometri molekul di sekitar P.',a:'Tetrahedral.',kw:['tetrahedral'],s:'4 domain elektron tanpa pasangan bebas → tetrahedral.'},
+{k:'f',pts:2,q:'Polar atau nonpolar?',a:'Polar.',kw:['polar'],s:'Substituen berbeda (H, OH, =O) → momen dipol tak saling meniadakan.'},
+{k:'g',pts:3,q:'Gambar tumpang tindih orbital yang membentuk ikatan π P=O.',a:'Tumpang tindih samping orbital p (O) dengan orbital d (P) (p–d π).',kw:['d','p'],s:'π terbentuk dari tumpang tindih lateral orbital p_π atom O dengan orbital d (atau p) atom P di atas dan di bawah sumbu ikatan σ P–O.'}]},
+{n:2,pts:18,tp:[10],ttl:'Orbital molekul spesi diatomik XY⁻, YZ, XZ',pg:3,intro:'XY⁻ = (σ₁ₛ)²(σ*₁ₛ)²(σ₂ₛ)²(σ*₂ₛ)²(π₂ₚ)⁴(σ₂ₚ)²; YZ = (σ₁ₛ)²(σ*₁ₛ)²(σ₂ₛ)²(σ*₂ₛ)²(σ₂ₚ)²(π₂ₚ)⁴(π*₂ₚ)². Molekul Y₂ memiliki 14 elektron.',
+parts:[
+{k:'a',pts:3,q:'Kemagnetan XY⁻ dan YZ.',a:'XY⁻: diamagnetik; YZ: paramagnetik.',kw:['diamagnetik','paramagnetik'],s:'XY⁻ semua berpasangan. YZ: π*₂ₚ² berisi dua elektron di dua orbital terdegenerasi (Hund) → 2 tak berpasangan.'},
+{k:'b',pts:4,q:'Ikatan mana yang lebih kuat? (orde ikatan)',a:'XY⁻ (OI = 3) > YZ (OI = 2).',kw:['xy'],s:'XY⁻: valensi (8 − 2)/2 = 3. YZ: (8 − 4)/2 = 2. OI lebih besar → ikatan lebih kuat.'},
+{k:'c',pts:3,q:'Identitas atom X, Y, Z.',a:'X = C; Y = N; Z = F',kw:['c','n','f'],s:'Y₂ 14 e⁻ → Y = N (7). XY⁻ (10 e⁻ valensi) = CN⁻ → X = C. YZ: total e⁻ valensi 12 → Z = F: NF.'},
+{k:'d',pts:4,q:'Diagram orbital molekul XZ (CF).',a:'11 elektron valensi: σ2s² σ*2s² σ2p² π2p⁴ π*2p¹ (paramagnetik).',kw:['11'],s:'C 4 + F 7 = 11 e⁻ valensi. Urutan (mirip O₂/F₂, F elektronegatif: σ₂p di bawah π₂p): σ₂s² σ*₂s² π₂p⁴ σ₂p² π*₂p¹ (urutan bergantung pada diagram, jumlah 11).'},
+{k:'e',pts:4,q:'XZ⁻ atau XZ⁺: ikatan mana lebih panjang?',a:'XZ⁻ (OI = 2) lebih panjang dari XZ⁺ (OI = 3).',kw:['xz-','xz⁻'],s:'XZ⁻: 12 e⁻ → OI = (8 − 4)/2 = 2. XZ⁺: 10 e⁻ → OI = (8 − 2)/2 = 3. OI kecil = ikatan lebih panjang → <b>XZ⁻</b>.'}]},
+{n:3,pts:18,tp:[10],ttl:'Kompleks CoCl₃(en)₂: rumus, nama, isomer',pg:4,intro:'Penambahan en ke larutan CoCl₃ menghasilkan garam kompleks CoCl₃(en)₂ (diamagnetik). 100 mL larutan 0,10 M + AgNO₃ berlebih → 1,435 g AgCl (M = 143,5).',
+parts:[
+{k:'a',pts:1,q:'Atom donor pada etilendiamin.',a:'Kedua atom N.',kw:['n'],s:'en = H₂N–CH₂–CH₂–NH₂: pasangan bebas pada kedua N (ligan bidentat).'},
+{k:'b',pts:4,q:'Rumus garam kompleks.',a:'[CoCl₂(en)₂]Cl',kw:['cocl2(en)2','cocl₂(en)₂'],s:'n(AgCl) = 1,435/143,5 = 10,0 mmol = n(Cl⁻ bebas). n(senyawa) = 0,10 M × 100 mL = 10 mmol → 1 Cl⁻ per rumus sebagai anion. Rumus: <b>[CoCl₂(en)₂]Cl</b>.'},
+{k:'c',pts:2,q:'Nama IUPAC.',a:'diklorobis(etilendiamin)kobalt(III) klorida',kw:['diklorobis','kobalt'],s:'Ligan alfabetis: kloro, etilendiamin (bis). Co: 2(−1) + 0 + x = +1 → x = +3. Nama: diklorobis(etilendiamin)kobalt(III) klorida.'},
+{k:'d',pts:3,q:'Reaksi ionisasi dalam air (dengan fasa).',a:'[CoCl₂(en)₂]Cl(s) → [CoCl₂(en)₂]⁺(aq) + Cl⁻(aq)',kw:['aq'],s:'Garam kompleks larut dan terionisasi menjadi ion kompleks dan Cl⁻ (counter ion).'},
+{k:'e',pts:4,q:'Diagram pembelahan orbital d dan pengisian (sesuai diamagnetik).',a:'Oktahedral Co³⁺ d⁶ spin rendah: t₂g⁶ e_g⁰.',kw:['t2g','spin rendah'],s:'Diamagnetik → semua e⁻ berpasangan: t₂g (↑↓ ↑↓ ↑↓) dan e_g kosong; en ligan medan kuat → Δ besar.'},
+{k:'f',pts:4,q:'Dua isomer geometri kation kompleks.',a:'trans-[CoCl₂(en)₂]⁺ dan cis-[CoCl₂(en)₂]⁺.',kw:['cis','trans'],s:'trans: kedua Cl berseberangan (180°); cis: kedua Cl bersebelahan (90°); cis bersifat kiral (dua enansiomer).'}]},
+{n:4,pts:16,tp:[5,10],ttl:'Gas oksida nitrogen X: efusi, volume, tekanan parsial',pg:5,intro:'Gas X adalah oksida nitrogen tak stabil yang tidak dapat dipisahkan dari CO₂ oleh efusi (laju difusi sama pada T sama).',
+parts:[
+{k:'a',pts:3,q:'Identitas gas X (NO, NO₂, atau N₂O).',a:'N₂O',kw:['n2o','n₂o'],s:'Laju efusi ∝ 1/√M. Laju sama → M sama. M(CO₂) = 44; NO = 30; NO₂ = 46; N₂O = 44 → <b>N₂O</b>.'},
+{k:'b',pts:4,q:'3,2 L N₂O terurai sempurna → N₂ + O₂: V total (T, P sama).',a:'4,8 L',n:4.8,tol:.01,u:'L',s:'2N₂O → 2N₂ + O₂. P dan T tetap → V ∝ n: 3,2 L N₂ + 1,6 L O₂ = <b>4,8 L</b>.'},
+{k:'c',pts:3,q:'Tekanan total 12 torr: tekanan parsial O₂ (torr).',a:'4 torr',n:4,tol:.01,u:'torr',s:'n(N₂) : n(O₂) = 2 : 1 → P(N₂) = 2P(O₂); P_tot = 3 P(O₂) = 12 → P(O₂) = <b>4 torr</b>.'},
+{k:'d',pts:3,q:'Nilai a (van der Waals) CO₂, N₂O, NO₂ = 364, 383, 535 L²·kPa/mol²: gas dengan interaksi terkuat?',a:'NO₂ (a terbesar; paling polar).',kw:['no2','no₂'],s:'a mengukur gaya tarik antarmolekul; a terbesar → interaksi terkuat → NO₂ (polar dan radikal).'},
+{k:'e',pts:3,q:'Gas yang ditarik medan magnet.',a:'NO₂ (17 e⁻ valensi → 1 elektron tak berpasangan; paramagnetik).',kw:['no2','no₂'],s:'CO₂ (16 e⁻) dan N₂O (16 e⁻) diamagnetik (semua berpasangan). NO₂ (17 e⁻) punya 1 elektron tak berpasangan → paramagnetik → ditarik.'}]},
+{n:5,pts:22,tp:[11,12],ttl:'Padatan, B₂H₆: diagram fasa dan Li₂O',pg:6,intro:'Sifat B₂H₆: titik leleh 108,3 K; titik didih 180,6 K (1013 mbar); titik tripel 108,1 K; 0,6 mbar. Tekanan uap B₂H₆ pada 160 K = 310 mbar.',
+parts:[
+{k:'a',pts:4,q:'Jenis padatan B₂H₆, SiO₂, Li₂O, W.',a:'B₂H₆: molekuler; SiO₂: kovalen jaringan; Li₂O: ionik; W: logam.',kw:['molekul','kovalen','ion','logam'],s:'B₂H₆ gas pada 25 °C (London) → molekul. SiO₂: titik leleh tinggi, isolator → kovalen raksasa. Li₂O: lelehan menghantarkan → ionik. W: menghantarkan, titik leleh tinggi → logam.'},
+{k:'b',pts:2,q:'Interaksi antarmolekul paling dominan B₂H₆.',a:'Gaya dispersi London.',kw:['london'],s:'B₂H₆ nonpolar → gaya London (van der Waals).'},
+{k:'c',pts:3,q:'Sketsa diagram fasa B₂H₆ (titik leleh, didih, tripel, fasa).',a:'S–L–G; titik tripel (108,1 K; 0,6 mbar); garis S–L hampir tegak miring ke kanan; titik didih (180,6 K; 1013 mbar).',kw:['tripel'],s:'Garis padat–cair miring ke kanan (zat umumnya), garis cair–gas melengkung ke atas; tripel di (108,1; 0,6), leleh (108,3; 1013), didih (180,6; 1013).'},
+{k:'d',pts:2,q:'Perubahan fasa B₂H₆: 50 K → 200 K pada 600 mbar.',a:'padat → cair → gas',kw:['cair','gas'],s:'600 mbar > P tripel (0,6 mbar) maka padat melebur dahulu, lalu cair mendidih → gas (bukan sublimasi).'},
+{k:'e',pts:3,q:'ΔHvap B₂H₆ (kJ/mol).',a:'≈ 13,8 kJ/mol',n:13.8,tol:.02,u:'kJ/mol',s:'<b>Diketahui:</b> P₁ = 310 mbar (160 K); P₂ = 1013 mbar (180,6 K).<br><b>Dijawab:</b> ln(1013/310) = (ΔH/R)(1/160 − 1/180,6) → 1,184 = ΔH/8,314 × 7,13×10⁻⁴ → ΔH = 13806 J/mol = <b>13,8 kJ/mol</b>.'},
+{k:'f',pts:2,q:'Isi nama ion pada gambar kisi antifluorit Li₂O.',a:'Titik gelap/anak panah: Li⁺ (litium); O²⁻ (oksigen).',kw:['li'],s:'Antifluorit: anion membentuk fcc (O²⁻) dan kation menempati semua lubang tetrahedral (Li⁺): 8 Li⁺ per 4 O²⁻.'},
+{k:'g',pts:3,q:'Jumlah ion Li⁺ dan O²⁻ per sel satuan.',a:'8 Li⁺ dan 4 O²⁻',n:8,tol:.01,u:'(Li⁺)',s:'O²⁻ pada sudut + pusat muka: 8 × ⅛ + 6 × ½ = 4. Li⁺ di 8 lubang tetrahedral di dalam sel = 8.'},
+{k:'h',pts:3,q:'Rapat massa Li₂O (g/cm³) bila a = 456 pm.',a:'≈ 2,09 g/cm³',n:2.09,tol:.01,u:'g/cm³',s:'m = (8 × 6,94 + 4 × 16)/6,023×10²³ = 1,984×10⁻²² g. V = (456×10⁻¹⁰ cm)³ = 9,48×10⁻²³ cm³. ρ = <b>2,09 g/cm³</b>.'}]},
+{n:6,pts:8,tp:[9],ttl:'Senyawa AOCl₂: identitas A',pg:8,intro:'AOCl₂ kovalen dengan sudut O–A–Cl = 107,4°; A adalah unsur periode 3.',
+parts:[{k:'',pts:8,q:'Tentukan nama unsur A.',a:'Belerang (S)',kw:['belerang','sulfur'],s:'Sudut 107,4° → tetrahedral → 4 domain. Domain: 2 ikatan A–Cl, 1 ikatan A=O (atau A–O) dan 1 pasangan bebas: 1 + 1 + 2 + 2 = 6 e⁻ valensi → golongan 16 periode 3 = <b>S (belerang)</b>: SOCl₂ (tionil klorida).'}]}
+]});

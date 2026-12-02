@@ -1,0 +1,45 @@
+(window.UAS=window.UAS||[]).push({id:'2010',y:2010,t:'Ujian II KI-1101 (2010)',date:'3 Des 2010',pack:'u2010',n:5,
+soal:[
+{n:1,pts:24,tp:[7,8,9],ttl:'Pembakaran asam benzoat (kalorimeter bom)',pg:2,intro:'0,8 g asam benzoat padat (C₆H₅COOH, Mr = 122) dibakar dengan O₂ berlebih dalam kalorimeter bom; suhu naik dari 25 °C menjadi 27,25 °C. Kapasitas kalor kalorimeter dan isinya 9405 J/°C. ΔHf°: CO₂ = −393,5; H₂O(l) = −285,9 kJ/mol. S° (J/mol·K): C₆H₅COOH 167,6; O₂ 205,0; CO₂ 213,6; H₂O(l) 70,0.',
+parts:[
+{k:'a',pts:3,q:'Tuliskan reaksi setara pembakaran asam benzoat.',a:'C₆H₅COOH(s) + 15/2 O₂(g) → 7 CO₂(g) + 3 H₂O(l)',kw:['7 co2','7co2','7 co₂'],s:'C: 7 → 7 CO₂; H: 6 → 3 H₂O; O: 2 + 2x = 14 + 3 → x = 7,5.'},
+{k:'b',pts:3,q:'Hitung kalor yang dihasilkan (kJ).',a:'21,16 kJ',n:21.16,tol:.01,u:'kJ',s:'q = C·ΔT = 9405 J/°C × 2,25 °C = 21.161 J = 21,16 kJ.'},
+{k:'c',pts:3,q:'Hitung ΔU (kJ/mol) pembakaran 1 mol asam benzoat.',a:'−3227 kJ/mol',n:-3227,tol:.005,u:'kJ/mol',s:'n = 0,8/122 = 6,557×10⁻³ mol. Pada volume tetap q_V = ΔU → ΔU = −21,16/6,557×10⁻³ = −3227 kJ/mol.'},
+{k:'d',pts:3,q:'Hitung ΔH (kJ/mol) reaksi pada 25 °C (gas ideal).',a:'−3228,3 kJ/mol',n:-3228.3,tol:.003,u:'kJ/mol',s:'Δn gas = 7 − 7,5 = −0,5. ΔH = ΔU + ΔnRT = −3227,1 + (−0,5)(8,314×10⁻³)(298,15) = −3228,3 kJ/mol.'},
+{k:'e',pts:3,q:'Tentukan ΔHf° asam benzoat (kJ/mol).',a:'−383,9 kJ/mol',n:-383.9,tol:.01,u:'kJ/mol',s:'ΔHc = 7ΔHf(CO₂) + 3ΔHf(H₂O) − ΔHf(C₆H₅COOH) → ΔHf = 7(−393,5) + 3(−285,9) − (−3228,3) = −2754,5 − 857,7 + 3228,3 = −383,9 kJ/mol.'},
+{k:'f',pts:3,q:'Hitung ΔS° reaksi pembakaran (J/K).',a:'≈ +0,1 J/K (praktis 0)',n:0.1,tol:.01,abs:1,u:'J/K',s:'ΔS° = [7(213,6) + 3(70,0)] − [167,6 + 7,5(205,0)] = 1705,2 − 1705,1 = +0,1 J/K (≈ 0 karena Δn gas ≈ 0).'},
+{k:'g',pts:3,q:'Hitung ΔG° reaksi (kJ).',a:'−3228,3 kJ',n:-3228.3,tol:.003,u:'kJ',s:'ΔG° = ΔH° − TΔS° = −3228,3 − (298,15)(0,0001) = −3228,3 kJ (suku TΔS° dapat diabaikan).'},
+{k:'h',pts:3,q:'Sebutkan dua jenis gaya antarmolekul pada asam benzoat cair (200 °C).',a:'Ikatan hidrogen (–COOH) dan gaya London (cincin benzena); juga dipol-dipol.',kw:['hidrogen','london'],s:'Gugus –COOH membentuk ikatan hidrogen; cincin aromatik memberi gaya dispersi London.'}]},
+{n:2,pts:21,tp:[7],ttl:'Deposisi uap kimia SiO₂ (CVD)',pg:3,intro:'SiH₄(g) + 2N₂O(g) → SiO₂(s) + 2H₂(g) + 2N₂(g) pada 900 °C. R = 0,082 L·atm/mol·K.',
+parts:[
+{k:'a',pts:3,q:'Tentukan perbandingan laju efusi SiH₄ terhadap N₂O.',a:'1,17',n:1.17,tol:.02,u:'',s:'M(SiH₄) = 32,12; M(N₂O) = 44,02. r₁/r₂ = √(44,02/32,12) = 1,17.'},
+{k:'b',pts:4,q:'Reaktor 5 L berisi 0,15 mol SiH₄ pada 25 °C. Berapa mol N₂O harus ditambahkan agar tekanan total 2,5 atm?',a:'0,361 mol',n:.361,tol:.02,u:'mol',s:'n total = PV/RT = 2,5 × 5/(0,082 × 298,15) = 0,511 mol. n N₂O = 0,511 − 0,15 = 0,361 mol.'},
+{k:'c',pts:4,q:'Tentukan tekanan total (atm) pada 900 °C bila seluruh SiH₄ habis bereaksi.',a:'12,7 atm',n:12.72,tol:.02,u:'atm',s:'SiH₄ 0,15 mol memakai 0,30 mol N₂O → sisa 0,061 mol. Produk gas: H₂ 0,30 + N₂ 0,30 (SiO₂ padat). n gas = 0,061 + 0,60 = 0,661 mol. P = 0,661 × 0,082 × 1173,15/5 = 12,7 atm.'},
+{k:'d',pts:4,q:'Hitung kerja yang terlibat pada reaksi 1 mol SiH₄ pada 900 °C (kJ; tanda: dilakukan oleh sistem negatif).',a:'−9,75 kJ',n:-9.75,tol:.01,u:'kJ',s:'Δn gas = (2 + 2) − (1 + 2) = +1. w = −ΔnRT = −(1)(8,314)(1173,15) = −9754 J = −9,75 kJ (sistem melakukan kerja ekspansi).'},
+{k:'e',pts:3,q:'Mengapa konstanta b untuk N₂ lebih besar daripada H₂? (a H₂ = 0,0244; N₂ = 1,390; b H₂ = 0,02661; N₂ = 0,03913)',a:'Molekul N₂ lebih besar (lebih banyak elektron/volume sendiri lebih besar) → b lebih besar.',kw:['besar','volume'],s:'b merepresentasikan volume yang tidak dapat ditempati akibat ukuran molekul. N₂ (14 elektron) lebih besar daripada H₂ (2 elektron). Konstanta a N₂ lebih besar karena gaya London antarmolekul lebih kuat (lebih mudah terpolarisasi).'},
+{k:'f',pts:3,q:'Jelaskan faktor yang menyebabkan konstanta a N₂ lebih besar daripada a H₂.',a:'Gaya London N₂ lebih kuat (lebih banyak elektron → lebih mudah terpolarisasi).',kw:['london','polariz'],s:'a mengukur gaya tarik antarmolekul; makin banyak elektron makin besar dispersi London.'}]},
+{n:3,pts:25,tp:[10],ttl:'Ni(s) + 4CO(g) ⇌ Ni(CO)₄(g)',pg:5,intro:'ΔHf°: Ni(CO)₄ = −603; CO = −110 kJ/mol. S°: Ni = 30; CO = 198; Ni(CO)₄ = 411 J/mol·K. ΔH dan ΔS dianggap tetap (20–300 °C).',
+parts:[
+{k:'a',pts:2,q:'Perkirakan tanda ΔS_lingkungan saat reaksi berlangsung spontan.',a:'Positif (reaksi eksoterm melepas kalor ke lingkungan).',kw:['positif'],s:'ΔH < 0 → kalor dilepas ke lingkungan → ΔS_ling = −ΔH/T > 0.'},
+{k:'b',pts:3,q:'Hitung ΔH° reaksi (kJ).',a:'−163 kJ',n:-163,tol:.005,u:'kJ',s:'ΔH° = −603 − 4(−110) = −163 kJ.'},
+{k:'c',pts:3,q:'Hitung ΔS° reaksi (J/K).',a:'−411 J/K',n:-411,tol:.005,u:'J/K',s:'ΔS° = 411 − [30 + 4(198)] = 411 − 822 = −411 J/K (jumlah mol gas turun).'},
+{k:'d',pts:4,q:'Hitung Kp pada 50 °C.',a:'7,6 × 10⁴',n:75750,tol:.1,u:'',s:'ΔG° = −163.000 − (323,15)(−411) = −30.185 J. K = exp(30185/(8,314 × 323,15)) = e^11,23 = 7,6×10⁴.'},
+{k:'e',pts:4,q:'Hitung Kp pada 230 °C.',a:'2,8 × 10⁻⁵',n:2.84e-5,tol:.1,u:'',s:'ΔG° = −163.000 + (503,15)(411) = +43.795 J. K = exp(−43795/(8,314 × 503,15)) = e^−10,47 = 2,8×10⁻⁵.'},
+{k:'f',pts:4,q:'Pada kesetimbangan 50 °C, P(Ni(CO)₄) = 10 atm. Hitung tekanan parsial CO (atm).',a:'0,107 atm',n:.107,tol:.03,u:'atm',s:'Kp = P(Ni(CO)₄)/P(CO)⁴ → P(CO) = (10/7,6×10⁴)^¼ = 0,107 atm.'},
+{k:'g',pts:2,q:'Apa yang terjadi bila Ni(CO)₄(g) dipanaskan hingga 230 °C dalam wadah tertutup?',a:'Terurai menjadi Ni(s) dan CO(g) (K sangat kecil; kesetimbangan bergeser ke kiri).',kw:['terurai','kiri'],s:'Reaksi eksoterm; kenaikan suhu menggeser kesetimbangan ke arah endoterm (penguraian). Pada 230 °C K = 2,8×10⁻⁵ ≪ 1.'},
+{k:'h',pts:3,q:'ΔHsub Ni = 430 kJ/mol. Tentukan energi ikatan Ni–CO dalam Ni(CO)₄ (kJ/mol).',a:'≈ 148 kJ/mol',n:148.25,tol:.02,u:'kJ/mol',s:'Ni(g) + 4CO(g) → Ni(CO)₄(g): ΔH = −163 − 430 = −593 kJ. Empat ikatan Ni–C → 593/4 = 148 kJ/mol per ikatan.'}]},
+{n:4,pts:16,tp:[11],ttl:'Kristal CsBr',pg:7,intro:'CsBr berstruktur kubus: Br⁻ di setiap sudut kubus dan Cs⁺ di pusat badan (tipe CsCl).',
+parts:[
+{k:'a',pts:3,q:'Gambar satu sel satuan CsBr.',a:'Kubus sederhana dengan Br⁻ di 8 sudut dan 1 Cs⁺ di pusat.',kw:['pusat'],s:'Tipe CsCl: kubus sederhana + ion lawan di pusat badan.'},
+{k:'b',pts:2,q:'Bilangan koordinasi Br⁻.',a:'8',n:8,tol:.01,u:'',s:'Tiap Br⁻ di sudut dikelilingi 8 Cs⁺ (8 sel yang bertemu).'},
+{k:'c',pts:3,q:'d₍₁₁₁₎ = 246,53 pm; sinar-X λ = 150 pm. Tentukan sudut difraksi orde pertama (°).',a:'17,7°',n:17.7,tol:.01,u:'°',s:'Bragg: nλ = 2d sinθ → sinθ = 150/(2 × 246,53) = 0,3042 → θ = 17,7°.'},
+{k:'d',pts:3,q:'r(Cs⁺) = 174 pm; r(Br⁻) = 196 pm. Hitung panjang rusuk sel satuan (pm).',a:'427 pm',n:427.2,tol:.01,u:'pm',s:'Ion bersentuhan sepanjang diagonal ruang: a√3 = 2(174 + 196) = 740 → a = 427,2 pm.'},
+{k:'e',pts:5,q:'Tentukan rapat massa CsBr (g/cm³).',a:'4,54 g/cm³',n:4.54,tol:.02,u:'g/cm³',s:'Z = 1; M = 132,91 + 79,90 = 212,81. ρ = 212,81/(6,023×10²³ × (427,0×10⁻¹⁰)³) = 4,54 g/cm³.'}]},
+{n:5,pts:14,tp:[11],ttl:'Diagram fasa Br₂',pg:8,intro:'Br₂: (i) titik leleh normal −7,2 °C; (ii) titik didih normal 59 °C; (iii) titik tripel −7,3 °C, 0,052 atm; (iv) titik kritis 320 °C, 100 atm.',
+parts:[
+{k:'a',pts:3,q:'Lengkapi diagram fasa dengan keterangan daerah padat, cair, dan gas.',a:'Padat: kiri/atas garis padat–cair; cair: antara garis lebur dan didih; gas: bawah/kanan kurva penguapan.',kw:['cair','gas'],s:'Garis padat–cair hampir vertikal (condong sedikit ke kanan). Garis cair–gas berakhir di titik kritis.'},
+{k:'b',pts:4,q:'Tandai titik (i), (ii), (iii), (iv) pada diagram.',a:'(i) pada P = 1 atm di garis padat–cair; (ii) pada P = 1 atm di garis cair–gas; (iii) pertemuan tiga garis (0,052 atm); (iv) ujung garis cair–gas (320 °C, 100 atm).',kw:['tripel','kritis'],s:'(i),(ii) berada pada P = 1 atm; (iii) di tekanan terendah tempat tiga fasa bertemu; (iv) di atasnya fluida superkritis.'},
+{k:'c',pts:2,q:'Fasa Br₂ pada 25 °C dan 1 atm.',a:'Cair',kw:['cair'],s:'−7,2 < 25 < 59 °C pada 1 atm → cair.'},
+{k:'d',pts:3,q:'Dapatkah Br₂ menyublim pada tekanan 1 atm?',a:'Tidak; sublimasi hanya terjadi pada P di bawah tekanan titik tripel (0,052 atm).',kw:['tidak'],s:'1 atm > 0,052 atm, sehingga pemanasan padatan akan melebur (cair) lebih dulu.'},
+{k:'e',pts:2,q:'Perubahan fasa bila tekanan diturunkan dari 1,5 atm ke 0,03 atm pada 40 °C.',a:'Cair → gas (penguapan/mendidih).',kw:['gas','menguap'],s:'Pada 40 °C dan 1,5 atm (< titik didih pada 1,5 atm) Br₂ cair. Pada 0,03 atm (< 0,052 atm) dan 40 °C berada di daerah gas.'}]}
+]});
