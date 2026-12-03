@@ -28,7 +28,7 @@ G.reg(8,'lattice',['e','m','h'],lv=>{
       if(L[0].s<L[1].s*1.15)continue;
       const ob=build(L[0].f,L.slice(1).map(x=>x.f));
       return mk(`Padatan ionik dengan energi kisi PALING eksoterm di antara ${shuffle(L).map(x=>x.f).join(', ')} adalah …`,ob,
-        `Muatan ion berpengaruh lebih besar daripada ukuran: E ∝ q⁺q⁻/(r⁺ + r⁻). ${expl(L)} Jawaban: ${L[0].f}.`);
+        `Muatan ion berpengaruh lebih besar daripada ukuran. ${expl(L)} Jawaban: ${L[0].f}.`);
     }
     throw new Error('retry');
   }

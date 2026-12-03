@@ -129,8 +129,9 @@ G.reg(11,'hots_phasepath',X,()=>{
   const A=['menyublim langsung dari padat menjadi gas','melebur (padat → cair) lalu mendidih (cair → gas)','melebur lalu menjadi fluida superkritis tanpa pendidihan tegas','hanya mendidih (cair → gas) tanpa pernah melebur'];
   const ob=build(A[c],A.filter((x,i)=>i!==c));
   const fp=x=>x<0.1?String(x).replace('.',','):fn(x,x<1?2:x<10?1:0);
-  return mk(`Titik tripel ${nm} berada pada ${fp(ptp)} atm dan titik kritisnya pada ${fp(pc)} atm. Zat ${nm} dipanaskan dari suhu sangat rendah pada tekanan tetap ${fp(P)} atm. Perubahan yang terjadi adalah …`,ob,
+  const R0=mk(`Titik tripel ${nm} berada pada ${fp(ptp)} atm dan titik kritisnya pada ${fp(pc)} atm. Zat ${nm} dipanaskan dari suhu sangat rendah pada tekanan tetap ${fp(P)} atm. Perubahan yang terjadi adalah …`,ob,
     `Bandingkan tekanan dengan titik tripel dan titik kritis. ${c===0?`${fp(P)} atm < ${fp(ptp)} atm (di bawah titik tripel) → fase cair tidak pernah stabil → sublimasi.`:c===1?`${fp(ptp)} atm < ${fp(P)} atm < ${fp(pc)} atm → melewati garis lebur lalu garis didih.`:`${fp(P)} atm > ${fp(pc)} atm (di atas titik kritis) → setelah melebur, cairan berubah kontinu menjadi fluida superkritis (tidak ada batas cair–gas).`}`);
+  R0.fig=GEN.FIG.phase(c);return R0;
 });
 /* 10. Isomer: titik didih dan alasan */
 const ISO=[['etanol',78,'dimetil eter',-24,'ia dapat membentuk ikatan hidrogen antarmolekul (gugus O–H), sedangkan pasangannya tidak'],['n-pentana',36,'neopentana',9.5,'bentuknya memanjang sehingga luas kontak antarmolekul lebih besar dan gaya dispersi London lebih kuat'],['p-nitrofenol',279,'o-nitrofenol',216,'pasangannya (ortho) membentuk ikatan hidrogen intramolekul sehingga ikatan hidrogen antarmolekulnya berkurang'],['cis-1,2-dikloroetena',60,'trans-1,2-dikloroetena',48,'molekulnya polar (momen dipol tidak saling meniadakan) sehingga ada gaya dipol–dipol tambahan'],['1-propanol',97,'2-propanol',82,'bentuknya lebih memanjang (tidak bercabang) sehingga luas kontak antarmolekul lebih besar'],['asam asetat',118,'metil format',32,'ia membentuk ikatan hidrogen antarmolekul (bahkan dimer), sedangkan pasangannya tidak punya gugus O–H']];

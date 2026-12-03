@@ -13,7 +13,7 @@ G.reg(12,'cell',['e','m','h'],lv=>{
   const sts=Object.keys(ST);
   if(lv==='e'){
     const s=pick(sts),t=pick(['Z','cn','eff','rel']);
-    if(t==='Z'){const ob=intOpts(ST[s].Z,null,[1,2,4,6,8],1,9);return mk(`Jumlah atom per sel satuan ${s} adalah …`,ob,`SC: 8 pojok × 1/8 = 1; BCC: 8 × 1/8 + 1 = 2; FCC: 8 × 1/8 + 6 × 1/2 = 4. Jadi ${s} = ${ST[s].Z}.`)}
+    if(t==='Z'){const ob=intOpts(ST[s].Z,null,[1,2,4,6,8],1,9);const R0=mk(`Jumlah atom per sel satuan ${s} adalah …`,ob,`SC: 8 pojok × 1/8 = 1; BCC: 8 × 1/8 + 1 = 2; FCC: 8 × 1/8 + 6 × 1/2 = 4. Jadi ${s} = ${ST[s].Z}.`);R0.fig=GEN.FIG.cell(s);return R0}
     if(t==='cn'){const ob=intOpts(ST[s].cn,null,[6,8,12,4,10],3,14);return mk(`Bilangan koordinasi atom dalam struktur ${s} adalah …`,ob,`Bilangan koordinasi: SC = 6, BCC = 8, FCC (dan HCP) = 12. Jadi ${s} = ${ST[s].cn}.`)}
     if(t==='eff'){const ob=build(ST[s].eff+'%',['52%','68%','74%','60%','34%','81%'].filter(x=>x!==ST[s].eff+'%'));return mk(`Efisiensi pengisian (fraksi volume yang ditempati atom) struktur ${s} adalah …`,ob,`Efisiensi: SC ≈ 52%, BCC ≈ 68%, FCC/HCP ≈ 74%.`)}
     const ob=build(ST[s].rel,['a = 2r','a = 4r/√3','a = 2√2 r','a = r√3','a = 4r','a = r/2'].filter(x=>x!==ST[s].rel));

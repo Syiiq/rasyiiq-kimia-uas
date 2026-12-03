@@ -64,7 +64,14 @@ G.reg(6,'hess',['m','h'],lv=>{
   const t=k*h1+h2-h3,L=pickN(['A','B','C','D','X','Y','Z'],4);
   const [a,b,c,d]=L,kk=k;
   const ob=numOpts(t,v=>fs(v,0)+' kJ',[h1+h2-h3,k*h1+h2+h3,k*h1-h2-h3,k*(h1+h2)-h3,-t]);
-  if(lv==='h'&&false)throw new Error('r');
+  if(lv==='h'){
+    const A2=pickN(['A','B','C','D','X','Y','Z'],4),[a2,b2,c2,d2]=A2;
+    const H1=pick([-100,-120,-150,-180,-200,-90,-60]),H2=pick([-300,-250,-220,-180,150,200,260]),H3=pick([-210,-170,-130,70,110,150]);
+    const T=-2*H1+H2-H3;if(T===0)throw new Error('r');
+    const ob2=numOpts(T,v=>fs(v,0)+' kJ',[2*H1+H2-H3,-H1+H2-H3,-2*H1+H2+H3,-2*H1-H2-H3,-T]);
+    return mk(`Diketahui:\n(1) ${b2} → ${a2}   ΔH₁ = ${fs(H1,0)} kJ\n(2) 2${b2} → ${c2}   ΔH₂ = ${fs(H2,0)} kJ\n(3) ${d2} → ${c2}   ΔH₃ = ${fs(H3,0)} kJ\nΔH untuk reaksi 2${a2} → ${d2} adalah …`,ob2,
+      `Reaksi (1) harus DIBALIK lalu dikali 2: 2${a2} → 2${b2} (ΔH = −2×(${fs(H1,0)}) = ${fs(-2*H1,0)}); (2) tetap: 2${b2} → ${c2} (${fs(H2,0)}); (3) dibalik: ${c2} → ${d2} (${fs(-H3,0)}). Jumlah: ΔH = ${fs(-2*H1,0)} + ${fs(H2,0)} + ${fs(-H3,0)} = ${fs(T,0)} kJ. (Membalik reaksi = mengganti tanda ΔH; mengalikan reaksi = mengalikan ΔH.)`);
+  }
   return mk(`Diketahui:\n(1) ${a} → ${b}   ΔH₁ = ${fs(h1,0)} kJ\n(2) ${k>1?k:''}${b} → ${c}   ΔH₂ = ${fs(h2,0)} kJ\n(3) ${d} → ${c}   ΔH₃ = ${fs(h3,0)} kJ\nΔH untuk reaksi ${k>1?k:''}${a} → ${d} adalah …`,ob,
     `Susun ulang: (1)×${k}: ${k}${a} → ${k}${b} (${fs(k*h1,0)}); (2): ${k}${b} → ${c} (${fs(h2,0)}); (3) dibalik: ${c} → ${d} (${fs(-h3,0)}). Jumlah: ${k}${a} → ${d}, ΔH = ${fs(k*h1,0)} + ${fs(h2,0)} + ${fs(-h3,0)} = ${fs(t,0)} kJ.`);
 });

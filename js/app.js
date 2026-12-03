@@ -27,6 +27,11 @@ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[
 let P={lat:{},quiz:{},fc:{}};
 try{const r=localStorage.getItem('rkq3');if(r)P=Object.assign(P,JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem('rkq3',JSON.stringify(P))}catch(e){}};
+const recStat=(q,ok)=>{if(!q.topic||!q.lv)return;P.gs=P.gs||{};const k=q.topic+'|'+q.lv,a=P.gs[k]||[0,0];a[1]++;if(ok)a[0]++;P.gs[k]=a;save()};
+const wbDel=q=>{P.wb=(P.wb||[]).filter(x=>x.q!==q.q)};
+const wbAdd=q=>{wbDel(q);P.wb.unshift({q:q.q,o:q.o,a:q.a,e:q.e,tag:q.tag,fig:q.fig,gid:q.gid,lv:q.lv,topic:q.topic});if(P.wb.length>100)P.wb.length=100};
+const tipHTML=q=>{const t=window.GEN&&GEN.TIPS&&GEN.TIPS[q.gid];return t?`<div class="expl" style="margin-top:6px">💡 <b>Jebakan umum:</b> ${esc(t)}</div>`:''};
+const fmtT=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const latDone=id=>(P.lat[id]||[]);
 const progressOf=t=>{const n=t.latihan.length;return n?Math.round(latDone(t.id).length/n*100):0};
 /* ---------- constants ---------- */
@@ -138,21 +143,23 @@ function tKartu(t,box){
   draw();
 }
 /* quiz engine */
-function runQuiz(box,qs,title,onDone){
+function runQuiz(box,qs,title,onDone,opt){
+  opt=opt||{};let left=opt.limit||0,timedOut=false;
   const Q=qs.map(q=>{const idx=q.o.map((_,k)=>k).sort(()=>Math.random()-.5);return Object.assign({},q,{ord:idx})});
   let i=0,score=0,wrong=[];
   const draw=()=>{
     if(i>=Q.length){const pct=Math.round(score/Q.length*100);
-      box.innerHTML=`<div class="card" style="text-align:center">${catSVG(pct>=70?'happy':pct>=40?'wow':'sad','bobbing').replace('<svg','<svg style="width:150px"')}<h2>${title}: ${score}/${Q.length} (${pct}%)</h2><p>${pct>=80?'Hebat! Meong~':pct>=50?'Lumayan! Ulang bagian yang salah ya':'Tenang, ulangi materinya dulu lalu coba lagi'}</p>${wrong.length?`<div style="text-align:left"><h4>Yang perlu diulang:</h4>${wrong.map(w=>`<div class="expl"><b>${F(w.q)}</b><br>${ICON('check',16)} ${F(w.o[w.a])}<br>${F(w.e||'')}</div>`).join('')}</div>`:''}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="again">${ICON('shuffle',16)} Ulangi</button></div></div>`;
-      $('#again').onclick=()=>runQuiz(box,qs,title,onDone);onDone&&onDone(pct);return}
+      box.innerHTML=`<div class="card" style="text-align:center">${catSVG(pct>=70?'happy':pct>=40?'wow':'sad','bobbing').replace('<svg','<svg style="width:150px"')}<h2>${title}: ${score}/${Q.length} (${pct}%)</h2>${timedOut?'<p><b>⏰ Waktu habis.</b></p>':''}<p>${pct>=80?'Hebat! Meong~':pct>=50?'Lumayan! Ulang bagian yang salah ya':'Tenang, ulangi materinya dulu lalu coba lagi'}</p>${wrong.length?`<div style="text-align:left"><h4>Yang perlu diulang:</h4>${wrong.map(w=>`<div class="expl"><b>${F(w.q)}</b><br>${ICON('check',16)} ${F(w.o[w.a])}<br>${F(w.e||'')}</div>`).join('')}</div>`:''}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="again">${ICON('shuffle',16)} Ulangi</button></div></div>`;
+      $('#again').onclick=()=>runQuiz(box,qs,title,onDone,opt);onDone&&onDone(pct);return}
     const q=Q[i];
-    box.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><b>${title} · Soal ${i+1}/${Q.length}</b><span class="chip">Skor ${score}</span></div>${q.tag?`<span class="tag">${esc(q.tag)}</span>`:''}<h3>${F(q.q)}</h3><div id="opts">${q.ord.map((k,n)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+n)}. ${F(q.o[k])}</button>`).join('')}</div><div id="fb"></div></div>`;
-    $$('.opt',box).forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===q.a;if(ok)score++;else wrong.push(q);
+    box.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><b>${title} · Soal ${i+1}/${Q.length}</b><span class="chip">Skor ${score}</span>${opt.limit?'<span class="chip" id="tm">'+fmtT(left)+'</span>':''}</div>${q.tag?`<span class="tag">${esc(q.tag)}</span>`:''}<h3>${F(q.q)}</h3>${q.fig||''}<div id="opts">${q.ord.map((k,n)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+n)}. ${F(q.o[k])}</button>`).join('')}</div><div id="fb"></div></div>`;
+    $$('.opt',box).forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===q.a;if(ok)score++;else wrong.push(q);opt.onAns&&opt.onAns(q,ok);
       $$('.opt',box).forEach(x=>{x.disabled=true;if(+x.dataset.k===q.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
-      $('#fb').innerHTML=`<div class="expl">${ok?ICON('check',18)+' Benar! ':ICON('cross',18)+' Belum tepat. '}${F(q.e||'')}</div><div class="row" style="margin-top:8px"><button class="btn" id="nx">${i+1<Q.length?'Lanjut':'Lihat hasil'}</button></div>`;
+      $('#fb').innerHTML=`<div class="expl">${ok?ICON('check',18)+' Benar! ':ICON('cross',18)+' Belum tepat. '}${F(q.e||'')}</div>${ok?'':tipHTML(q)}<div class="row" style="margin-top:8px"><button class="btn" id="nx">${i+1<Q.length?'Lanjut':'Lihat hasil'}</button></div>`;
       $('#nx').onclick=()=>{i++;draw()}});
   };
   draw();
+  if(opt.limit){const iv=setInterval(()=>{if(!document.body.contains(box)||i>=Q.length){clearInterval(iv);return}left--;const t=$('#tm');if(t)t.textContent=fmtT(Math.max(left,0));if(left<=0){clearInterval(iv);timedOut=true;i=Q.length;draw()}},1000)}
 }
 function tKuis(t,box){
   const best=P.quiz[t.id];
@@ -228,17 +235,25 @@ function tVideo(t,box){
 /* ---------- exam simulation ---------- */
 function viewExam(){
   stopVideo();
-  app.innerHTML=`<a class="back" href="#home">← Beranda</a><h2 class="sec">${ICON('exam',26)} Simulasi Kuis / Ujian</h2><div class="card pink"><div class="row"><label>Mode:&nbsp;<select id="md"><option value="bank">Bank soal (terbatas)</option><option value="inf">Tanpa batas ∞ (soal baru terus)</option></select></label><label>Cakupan:&nbsp;<select id="sc"></select></label><label id="nql">Jumlah soal:&nbsp;<select id="nq"><option>10</option><option selected>20</option><option>30</option><option>40</option></select></label><label id="lvl" style="display:none">Tingkat:&nbsp;<select id="lv"><option value="mix">Campur</option><option value="e">Mudah</option><option value="m">Sedang</option><option value="h">Sulit</option><option value="x">HOTS 🔥</option></select></label><button class="btn" id="go">Mulai</button></div><div id="mdn" style="font-size:.85rem;margin-top:6px"></div></div><div id="qz"></div>`;
+  app.innerHTML=`<a class="back" href="#home">← Beranda</a><h2 class="sec">${ICON('exam',26)} Simulasi Kuis / Ujian</h2><div class="card pink"><div class="row"><label>Mode:&nbsp;<select id="md"><option value="bank">Bank soal (terbatas)</option><option value="inf">Tanpa batas ∞ (soal baru terus)</option><option value="exam">Mode ujian (timer, arsip + soal baru)</option><option value="wb">Ulang soal yang pernah salah</option></select></label><label>Cakupan:&nbsp;<select id="sc"></select></label><label id="nql">Jumlah soal:&nbsp;<select id="nq"><option>10</option><option selected>20</option><option>30</option><option>40</option></select></label><label id="lvl" style="display:none">Tingkat:&nbsp;<select id="lv"><option value="mix">Campur</option><option value="e">Mudah</option><option value="m">Sedang</option><option value="h">Sulit</option><option value="x">HOTS 🔥</option></select></label><button class="btn" id="go">Mulai</button></div><div id="mdn" style="font-size:.85rem;margin-top:6px"></div></div><div id="qz"></div><details class="card" id="stt" style="margin-top:12px"><summary><b>📊 Statistik latihanku</b></summary><div id="stb"></div></details>`;
   const BANK=[['uas','UAS · topik 7–12'],['k2','Kuis 2 · topik 7–10'],['uts','UTS · topik 1–6'],['k1','Kuis 1 · topik 1–3'],['all','UP · semua topik']];
   const INF=[['uas','UAS · topik 7–12'],['k2','Kuis 2 · topik 7–10'],['uts','UTS · topik 1–6'],['k1','Kuis 1 · topik 1–3'],['all','UP · semua topik 1–12']].concat([1,2,3,4,5,6,7,8,9,10,11,12].map(n=>['t'+n,'Topik '+n+' saja']));
-  const fill=m=>{$('#sc').innerHTML=(m==='inf'?INF:BANK).map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');$('#nql').style.display=m==='inf'?'none':'';$('#lvl').style.display=m==='inf'?'':'none';$('#mdn').textContent=m==='inf'?'Soal dibuat otomatis: tipe sama, angka & senyawa selalu berbeda. Mencakup topik 1–12.':''};
-  fill('bank');$('#md').onchange=e=>{fill(e.target.value);$('#qz').innerHTML=''};
+  const fill=m=>{$('#sc').innerHTML=(m==='inf'?INF:BANK).map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');$('#nql').style.display=(m==='bank'||m==='exam')?'':'none';$('#lvl').style.display=m==='inf'?'':'none';$('#sc').parentNode.style.display=m==='wb'?'none':'';$('#mdn').textContent={inf:'Soal dibuat otomatis: tipe sama, angka & senyawa selalu berbeda. Mencakup topik 1–12.',exam:'Ujian: separuh soal arsip UAS, separuh soal baru (Mudah–HOTS), waktu 1,5 menit/soal. Waktu habis = otomatis selesai.',wb:`Berisi ${(P.wb||[]).length} soal yang pernah kamu jawab salah (maks 100). Jawab benar = soal dihapus dari daftar.`}[m]||''};
+  const stats=()=>{const gs=P.gs||{};let h='<table style="width:100%;font-size:.85rem;border-collapse:collapse"><tr><th align="left">Topik</th>'+['e','m','h','x'].map(l=>`<th>${LVN[l]}</th>`).join('')+'</tr>',any=0;
+    for(let t=1;t<=12;t++){const r=['e','m','h','x'].map(l=>{const a=gs[t+'|'+l];if(!a||!a[1])return '<td align="center">–</td>';any=1;const pc=Math.round(a[0]/a[1]*100);return `<td align="center" title="${a[0]}/${a[1]}" style="color:${pc>=70?'#1a8a4a':pc>=40?'#b8860b':'#c0392b'}">${pc}% <small>(${a[1]})</small></td>`}).join('');h+=`<tr><td>Topik ${t}</td>${r}</tr>`}
+    h+='</table>';$('#stb').innerHTML=any?h+'<div class="row" style="margin-top:6px"><button class="btn sm" id="rst">Reset statistik</button></div>':'<p>Belum ada data. Kerjakan mode ∞ atau ujian dulu — statistik tersimpan di perangkat ini.</p>';const r=$('#rst');if(r)r.onclick=()=>{if(confirm('Hapus semua statistik?')){P.gs={};save();stats()}}};
+  stats();
+  fill('bank');$('#stt').ontoggle=stats;$('#md').onchange=e=>{fill(e.target.value);$('#qz').innerHTML=''};
   $('#go').onclick=()=>{
+    const MAP={uas:[7,8,9,10,11,12],k2:[7,8,9,10],uts:[1,2,3,4,5,6],k1:[1,2,3],all:[1,2,3,4,5,6,7,8,9,10,11,12]};
+    const mdv=$('#md').value,after=()=>stats(),onAns=(q,ok)=>{recStat(q,ok);ok?wbDel(q):wbAdd(q);save()};
+    if(mdv==='wb'){const w=(P.wb||[]).slice();if(!w.length){$('#qz').innerHTML='<div class="card">Belum ada soal salah yang tersimpan. 🎉</div>';return}runQuiz($('#qz'),w.sort(()=>Math.random()-.5).slice(0,30),'Ulang soal salah',after,{onAns});return}
+    if(mdv==='exam'){const m=MAP[$('#sc').value],N=+$('#nq').value,pool=T.filter(t=>m.includes(t.no)).flatMap(t=>t.quiz.map(q=>Object.assign({},q,{tag:'Arsip · Topik '+t.no}))).sort(()=>Math.random()-.5);const nb=Math.min(Math.ceil(N/2),pool.length),qs=pool.slice(0,nb),lvs=['e','m','h','h','x'];for(let k=0;qs.length<N&&k<N*3;k++){const g=GEN.make(m,lvs[k%5]);if(g)qs.push(g)}qs.sort(()=>Math.random()-.5);runQuiz($('#qz'),qs,'Ujian',after,{onAns,limit:Math.round(qs.length*90)});return}
     if($('#md').value==='inf'){const v=$('#sc').value;const m={uas:[7,8,9,10,11,12],k2:[7,8,9,10],uts:[1,2,3,4,5,6],k1:[1,2,3],all:[1,2,3,4,5,6,7,8,9,10,11,12]}[v]||[+v.slice(1)];runEndless($('#qz'),m,$('#lv').value);return}
     const m={uas:[7,8,9,10,11,12],k2:[7,8,9,10],uts:[1,2,3,4,5,6],k1:[1,2,3],all:[1,2,3,4,5,6,7,8,9,10,11,12]}[$('#sc').value];
     const pool=T.filter(t=>m.includes(t.no)).flatMap(t=>t.quiz.map(q=>Object.assign({},q,{tag:'Topik '+t.no})));
     const n=Math.min(+$('#nq').value,pool.length);const qs=pool.sort(()=>Math.random()-.5).slice(0,n);
-    runQuiz($('#qz'),qs,'Simulasi',null)};
+    runQuiz($('#qz'),qs,'Simulasi',after,{onAns})};
 }
 const LVN={e:'Mudah',m:'Sedang',h:'Sulit',x:'HOTS'};
 function runEndless(box,topics,level){
@@ -247,12 +262,12 @@ function runEndless(box,topics,level){
     cur=null;for(let k=0;k<20&&!cur;k++){try{cur=GEN.make(topics,level)}catch(e){}}
     if(!cur){box.innerHTML='<div class="card">Gagal membuat soal, coba lagi.</div>';return}
     const ord=cur.o.map((_,k)=>k).sort(()=>Math.random()-.5);
-    box.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><b>Simulasi ∞ · Soal ${n+1}</b><span class="chip">Skor ${score}/${n}</span><span class="chip">🔥 ${streak}</span></div><div class="row" style="margin:6px 0"><span class="tag">${esc(cur.tag)}</span><label style="font-size:.85rem">Tingkat:&nbsp;<select id="elv"><option value="mix">Campur</option><option value="e">Mudah</option><option value="m">Sedang</option><option value="h">Sulit</option><option value="x">HOTS 🔥</option></select></label></div><h3>${F(cur.q)}</h3><div id="opts">${ord.map((k,x)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+x)}. ${F(cur.o[k])}</button>`).join('')}</div><div id="fb"></div><div class="row" style="margin-top:8px"><button class="btn sm" id="fin">Selesai · lihat ringkasan</button></div></div>`;
+    box.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><b>Simulasi ∞ · Soal ${n+1}</b><span class="chip">Skor ${score}/${n}</span><span class="chip">🔥 ${streak}</span></div><div class="row" style="margin:6px 0"><span class="tag">${esc(cur.tag)}</span><label style="font-size:.85rem">Tingkat:&nbsp;<select id="elv"><option value="mix">Campur</option><option value="e">Mudah</option><option value="m">Sedang</option><option value="h">Sulit</option><option value="x">HOTS 🔥</option></select></label></div><h3>${F(cur.q)}</h3>${cur.fig||''}<div id="opts">${ord.map((k,x)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+x)}. ${F(cur.o[k])}</button>`).join('')}</div><div id="fb"></div><div class="row" style="margin-top:8px"><button class="btn sm" id="fin">Selesai · lihat ringkasan</button></div></div>`;
     $('#elv').value=level;$('#elv').onchange=e=>{level=e.target.value;if(!cur.done)next()};
     $('#fin').onclick=sum;
-    $$('.opt',box).forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===cur.a;cur.done=1;n++;by[cur.lv][1]++;if(ok){score++;streak++;best=Math.max(best,streak);by[cur.lv][0]++}else{streak=0;if(wrong.length<30)wrong.push(cur)}
+    $$('.opt',box).forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===cur.a;cur.done=1;n++;by[cur.lv][1]++;recStat(cur,ok);if(ok){score++;streak++;best=Math.max(best,streak);by[cur.lv][0]++;wbDel(cur);save()}else{streak=0;if(wrong.length<30)wrong.push(cur);wbAdd(cur);save()}
       $$('.opt',box).forEach(x=>{x.disabled=true;if(+x.dataset.k===cur.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
-      $('#fb').innerHTML=`<div class="expl">${ok?ICON('check',18)+' Benar! ':ICON('cross',18)+' Belum tepat. '}${F(cur.e||'')}</div><div class="row" style="margin-top:8px"><button class="btn" id="nx">Soal berikutnya</button></div>`;
+      $('#fb').innerHTML=`<div class="expl">${ok?ICON('check',18)+' Benar! ':ICON('cross',18)+' Belum tepat. '}${F(cur.e||'')}</div>${ok?'':tipHTML(cur)}<div class="row" style="margin-top:8px"><button class="btn" id="nx">Soal berikutnya</button></div>`;
       $('#nx').onclick=next})};
   const sum=()=>{const pct=n?Math.round(score/n*100):0;
     box.innerHTML=`<div class="card" style="text-align:center">${catSVG(pct>=70?'happy':pct>=40?'wow':'sad','bobbing').replace('<svg','<svg style="width:150px"')}<h2>Simulasi ∞: ${score}/${n} (${pct}%)</h2><p>Streak terbaik: <b>${best}</b> · ${['e','m','h','x'].filter(l=>by[l][1]).map(l=>LVN[l]+' '+by[l][0]+'/'+by[l][1]).join(' · ')}</p>${wrong.length?`<div style="text-align:left"><h4>Yang perlu diulang</h4>${wrong.map(q=>`<div class="expl"><span class="tag">${esc(q.tag)}</span><br>${F(q.q)}<br><b>Jawaban:</b> ${F(q.o[q.a])}<br>${F(q.e||'')}</div>`).join('')}</div>`:''}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="more">Lanjut lagi</button></div></div>`;
