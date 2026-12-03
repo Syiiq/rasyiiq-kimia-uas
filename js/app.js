@@ -228,7 +228,7 @@ function tVideo(t,box){
 /* ---------- exam simulation ---------- */
 function viewExam(){
   stopVideo();
-  app.innerHTML=`<a class="back" href="#home">← Beranda</a><h2 class="sec">${ICON('exam',26)} Simulasi Kuis / Ujian</h2><div class="card pink"><div class="row"><label>Mode:&nbsp;<select id="md"><option value="bank">Bank soal (terbatas)</option><option value="inf">Tanpa batas ∞ (soal baru terus)</option></select></label><label>Cakupan:&nbsp;<select id="sc"></select></label><label id="nql">Jumlah soal:&nbsp;<select id="nq"><option>10</option><option selected>20</option><option>30</option><option>40</option></select></label><label id="lvl" style="display:none">Tingkat:&nbsp;<select id="lv"><option value="mix">Campur</option><option value="e">Mudah</option><option value="m">Sedang</option><option value="h">Sulit</option></select></label><button class="btn" id="go">Mulai</button></div><div id="mdn" style="font-size:.85rem;margin-top:6px"></div></div><div id="qz"></div>`;
+  app.innerHTML=`<a class="back" href="#home">← Beranda</a><h2 class="sec">${ICON('exam',26)} Simulasi Kuis / Ujian</h2><div class="card pink"><div class="row"><label>Mode:&nbsp;<select id="md"><option value="bank">Bank soal (terbatas)</option><option value="inf">Tanpa batas ∞ (soal baru terus)</option></select></label><label>Cakupan:&nbsp;<select id="sc"></select></label><label id="nql">Jumlah soal:&nbsp;<select id="nq"><option>10</option><option selected>20</option><option>30</option><option>40</option></select></label><label id="lvl" style="display:none">Tingkat:&nbsp;<select id="lv"><option value="mix">Campur</option><option value="e">Mudah</option><option value="m">Sedang</option><option value="h">Sulit</option><option value="x">HOTS 🔥</option></select></label><button class="btn" id="go">Mulai</button></div><div id="mdn" style="font-size:.85rem;margin-top:6px"></div></div><div id="qz"></div>`;
   const BANK=[['uas','UAS · topik 7–12'],['k2','Kuis 2 · topik 7–10'],['uts','UTS · topik 1–6'],['k1','Kuis 1 · topik 1–3'],['all','UP · semua topik']];
   const INF=[['uas','UAS · topik 7–12'],['k2','Kuis 2 · topik 7–10']].concat([7,8,9,10,11,12].map(n=>['t'+n,'Topik '+n+' saja']));
   const fill=m=>{$('#sc').innerHTML=(m==='inf'?INF:BANK).map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');$('#nql').style.display=m==='inf'?'none':'';$('#lvl').style.display=m==='inf'?'':'none';$('#mdn').textContent=m==='inf'?'Soal dibuat otomatis: tipe sama, angka & senyawa selalu berbeda. Cakupan topik 7–12.':''};
@@ -240,14 +240,14 @@ function viewExam(){
     const n=Math.min(+$('#nq').value,pool.length);const qs=pool.sort(()=>Math.random()-.5).slice(0,n);
     runQuiz($('#qz'),qs,'Simulasi',null)};
 }
-const LVN={e:'Mudah',m:'Sedang',h:'Sulit'};
+const LVN={e:'Mudah',m:'Sedang',h:'Sulit',x:'HOTS'};
 function runEndless(box,topics,level){
-  let n=0,score=0,streak=0,best=0,cur=null;const wrong=[],by={e:[0,0],m:[0,0],h:[0,0]};
+  let n=0,score=0,streak=0,best=0,cur=null;const wrong=[],by={e:[0,0],m:[0,0],h:[0,0],x:[0,0]};
   const next=()=>{
     cur=null;for(let k=0;k<20&&!cur;k++){try{cur=GEN.make(topics,level)}catch(e){}}
     if(!cur){box.innerHTML='<div class="card">Gagal membuat soal, coba lagi.</div>';return}
     const ord=cur.o.map((_,k)=>k).sort(()=>Math.random()-.5);
-    box.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><b>Simulasi ∞ · Soal ${n+1}</b><span class="chip">Skor ${score}/${n}</span><span class="chip">🔥 ${streak}</span></div><div class="row" style="margin:6px 0"><span class="tag">${esc(cur.tag)}</span><label style="font-size:.85rem">Tingkat:&nbsp;<select id="elv"><option value="mix">Campur</option><option value="e">Mudah</option><option value="m">Sedang</option><option value="h">Sulit</option></select></label></div><h3>${F(cur.q)}</h3><div id="opts">${ord.map((k,x)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+x)}. ${F(cur.o[k])}</button>`).join('')}</div><div id="fb"></div><div class="row" style="margin-top:8px"><button class="btn sm" id="fin">Selesai · lihat ringkasan</button></div></div>`;
+    box.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><b>Simulasi ∞ · Soal ${n+1}</b><span class="chip">Skor ${score}/${n}</span><span class="chip">🔥 ${streak}</span></div><div class="row" style="margin:6px 0"><span class="tag">${esc(cur.tag)}</span><label style="font-size:.85rem">Tingkat:&nbsp;<select id="elv"><option value="mix">Campur</option><option value="e">Mudah</option><option value="m">Sedang</option><option value="h">Sulit</option><option value="x">HOTS 🔥</option></select></label></div><h3>${F(cur.q)}</h3><div id="opts">${ord.map((k,x)=>`<button class="opt" data-k="${k}">${String.fromCharCode(65+x)}. ${F(cur.o[k])}</button>`).join('')}</div><div id="fb"></div><div class="row" style="margin-top:8px"><button class="btn sm" id="fin">Selesai · lihat ringkasan</button></div></div>`;
     $('#elv').value=level;$('#elv').onchange=e=>{level=e.target.value;if(!cur.done)next()};
     $('#fin').onclick=sum;
     $$('.opt',box).forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===cur.a;cur.done=1;n++;by[cur.lv][1]++;if(ok){score++;streak++;best=Math.max(best,streak);by[cur.lv][0]++}else{streak=0;if(wrong.length<30)wrong.push(cur)}
@@ -255,7 +255,7 @@ function runEndless(box,topics,level){
       $('#fb').innerHTML=`<div class="expl">${ok?ICON('check',18)+' Benar! ':ICON('cross',18)+' Belum tepat. '}${F(cur.e||'')}</div><div class="row" style="margin-top:8px"><button class="btn" id="nx">Soal berikutnya</button></div>`;
       $('#nx').onclick=next})};
   const sum=()=>{const pct=n?Math.round(score/n*100):0;
-    box.innerHTML=`<div class="card" style="text-align:center">${catSVG(pct>=70?'happy':pct>=40?'wow':'sad','bobbing').replace('<svg','<svg style="width:150px"')}<h2>Simulasi ∞: ${score}/${n} (${pct}%)</h2><p>Streak terbaik: <b>${best}</b> · ${['e','m','h'].map(l=>LVN[l]+' '+by[l][0]+'/'+by[l][1]).join(' · ')}</p>${wrong.length?`<div style="text-align:left"><h4>Yang perlu diulang</h4>${wrong.map(q=>`<div class="expl"><span class="tag">${esc(q.tag)}</span><br>${F(q.q)}<br><b>Jawaban:</b> ${F(q.o[q.a])}<br>${F(q.e||'')}</div>`).join('')}</div>`:''}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="more">Lanjut lagi</button></div></div>`;
+    box.innerHTML=`<div class="card" style="text-align:center">${catSVG(pct>=70?'happy':pct>=40?'wow':'sad','bobbing').replace('<svg','<svg style="width:150px"')}<h2>Simulasi ∞: ${score}/${n} (${pct}%)</h2><p>Streak terbaik: <b>${best}</b> · ${['e','m','h','x'].filter(l=>by[l][1]).map(l=>LVN[l]+' '+by[l][0]+'/'+by[l][1]).join(' · ')}</p>${wrong.length?`<div style="text-align:left"><h4>Yang perlu diulang</h4>${wrong.map(q=>`<div class="expl"><span class="tag">${esc(q.tag)}</span><br>${F(q.q)}<br><b>Jawaban:</b> ${F(q.o[q.a])}<br>${F(q.e||'')}</div>`).join('')}</div>`:''}<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="more">Lanjut lagi</button></div></div>`;
     $('#more').onclick=()=>runEndless(box,topics,level)};
   next();
 }

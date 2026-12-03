@@ -58,7 +58,7 @@ const mk=(q,ob,e)=>({q,o:ob.o,a:ob.a,e});
 /* ---------- registri ---------- */
 const R=[];
 function reg(topic,id,levels,fn_){R.push({topic,id,levels,fn:fn_})}
-const LV={e:'Mudah',m:'Sedang',h:'Sulit'};
+const LV={e:'Mudah',m:'Sedang',h:'Sulit',x:'HOTS'};
 const recent=[];
 function valid(q){
   if(!q||typeof q.q!=='string'||!q.q||typeof q.e!=='string'||!q.e)return false;
@@ -66,7 +66,7 @@ function valid(q){
   if(!(q.a>=0&&q.a<4))return false;
   return !/NaN|undefined|Infinity|\[object/.test(JSON.stringify([q.q,q.o,q.e]));
 }
-function make(topics,level){
+function make(topics,level,_r){
   topics=topics&&topics.length?topics:[7,8,9,10,11,12];
   for(let tries=0;tries<80;tries++){
     const lv=level==='mix'||!level?pick(['e','m','h']):level;
@@ -75,10 +75,12 @@ function make(topics,level){
     if(!c.length)continue;
     const g=pick(c);let q;
     try{q=g.fn(lv)}catch(err){continue}
-    if(!valid(q)||recent.indexOf(q.q)>=0)continue;
-    recent.push(q.q);if(recent.length>40)recent.shift();
+    const key=q.q+'|'+q.o.slice().sort().join('|');
+    if(!valid(q)||recent.indexOf(key)>=0)continue;
+    recent.push(key);if(recent.length>40)recent.shift();
     return Object.assign({tag:'Topik '+tp+' · '+LV[lv],lv,topic:tp,gid:g.id},q);
   }
+  if(!_r){recent.length=0;return make(topics,level,1)}
   return null;
 }
 W.GEN={make,reg,LV,_R:R,seed(n){S=n>>>0},H:{rnd,ri,pick,pickN,shuffle,chance,U,sup,fn,fs,sg,sci,ionLabel,build,numOpts,intOpts,orderOpts,mk,MINUS}};
