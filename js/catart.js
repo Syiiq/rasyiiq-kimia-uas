@@ -126,6 +126,6 @@ function hydrate(root){
 }
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)hydrate(n)}))).observe(document.documentElement,{childList:true,subtree:true});
 document.addEventListener('DOMContentLoaded',()=>hydrate(document));
-const sty=document.createElement('style');sty.textContent='svg[data-cat] .zzz,svg[data-cat] .think{display:none}svg[data-cat] .tail{transform-box:fill-box;transform-origin:10% 90%;animation:ktA 3.2s ease-in-out infinite}@keyframes ktA{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(12deg)}}';document.head.appendChild(sty);
+const sty=document.createElement('style');sty.textContent='svg[data-cat] .zzz,svg[data-cat] .think{display:none}svg[data-cat] .ear{transform-box:fill-box;transform-origin:50% 100%}svg[data-cat] .tail{transform-box:fill-box;transform-origin:10% 90%;animation:ktA 3.2s ease-in-out infinite}@keyframes ktA{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(12deg)}}';document.head.appendChild(sty);
 window.CATART={raw:catSVG,stat,pose,hydrate,PRE,MOUTHS};
 })();
