@@ -32,8 +32,10 @@ function build(correct,wrongs){
 }
 function numOpts(val,f,mistakes,fillers){
   const ct=f(val),out=[],seen=new Set([ct]);
-  const add=v=>{if(!isFinite(v))return;const t=f(v);if(seen.has(t))return;if(val!==0&&Math.abs(v-val)<=Math.abs(val)*0.03)return;seen.add(t);out.push(t)};
+  let strict=true;
+  const add=v=>{if(!isFinite(v))return;const t=f(v);if(seen.has(t))return;if(val!==0&&Math.abs(v-val)<=Math.abs(val)*0.03)return;if(strict&&val!==0&&(Math.abs(v)>Math.abs(val)*30||Math.abs(v)<Math.abs(val)/30||(v!==0&&v*val<0&&false)))return;seen.add(t);out.push(t)};
   shuffle(mistakes||[]).forEach(add);
+  if(out.length<3){strict=false;shuffle(mistakes||[]).forEach(add)}
   if(out.length<3)shuffle(fillers||[val*2,val/2,val*1.5,val/1.5,val*1.25,val*0.8,val*3,val/3,val*10,val/10]).forEach(v=>{if(out.length<3)add(v)});
   return build(ct,out);
 }
@@ -64,7 +66,7 @@ function valid(q){
   if(!q||typeof q.q!=='string'||!q.q||typeof q.e!=='string'||!q.e)return false;
   if(!Array.isArray(q.o)||q.o.length!==4||new Set(q.o).size!==4)return false;
   if(!(q.a>=0&&q.a<4))return false;
-  return !/NaN|undefined|Infinity|\[object/.test(JSON.stringify([q.q,q.o,q.e]));
+  return !/\bNaN\b|undefined|Infinity|\[object/.test(JSON.stringify([q.q,q.o,q.e]));
 }
 function make(topics,level,_r){
   topics=topics&&topics.length?topics:[7,8,9,10,11,12];
